@@ -1,9 +1,12 @@
 import { test, expect } from '@playwright/test'
+import { ProductPage } from '../pages/product.page'
+import { CartPage } from '../pages/cart.page'
+import { CartItem } from '../items/cart.item'
 
 test('cart should be updated when adding a product', async ({ page }) => {
     await page.goto('/shop/products/wireless-mouse')
-    const addToCartButton = page.locator('#add-to-cart')
-    await addToCartButton.click()
+    const productPage = new ProductPage(page)
+    productPage.addToCart()
     
     const cartCount = page.locator('#cart-count')
     await expect(cartCount).toHaveText('1')
@@ -19,8 +22,9 @@ test('cart should be updated when adding a product', async ({ page }) => {
 
 test('should be able to increase and decrease ammount of item in cart', async ({ page }) => {
     await page.goto('/shop/products/wireless-mouse')
-    const addToCartButton = page.locator('#add-to-cart')
-    await addToCartButton.click()
+
+    const productPage = new ProductPage(page)
+    productPage.addToCart()
 
     const cartCount = page.locator('#cart-count')
     await expect(cartCount).toHaveText('1')
@@ -38,4 +42,26 @@ test('should be able to increase and decrease ammount of item in cart', async ({
     await decreaseButton.click()
     await expect(itemsAmount).toHaveValue('1')
     await expect(decreaseButton).toBeDisabled()
+})
+
+test.only('check objects', async ({ page }) => {
+    await page.goto('/shop/products/wireless-mouse')
+
+    const productPage = new ProductPage(page)
+    await productPage.addToCart()
+
+    const cartCount = page.locator('#cart-count')
+    await expect(cartCount).toHaveText('1')
+    await page.goto('/shop/cart')
+
+    const cartPage: CartPage = new CartPage(page)
+    const item: CartItem = cartPage.getItem('Wireless Mouse')
+    const quantity = item.getQuantityInput()
+
+    await expect(quantity).toHaveValue('1')
+
+    await item.increaseAmount()
+    await expect(quantity).toHaveValue('2')
+    await item.decreaseAmount()
+    await expect(quantity).toHaveValue('1')
 })
