@@ -64,4 +64,6 @@ test.only('check objects', async ({ page }) => {
     await expect(quantity).toHaveValue('2')
     await item.decreaseAmount()
     await expect(quantity).toHaveValue('1')
+
+    await expect(item.getDecreaseButton()).toBeDisabled()
 })

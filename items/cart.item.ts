@@ -9,10 +9,20 @@ export class CartItem{
     }
 
     async increaseAmount() {
-        await this.row.getByTestId('line-qty-increase').click()
+        const increaseButton = this.getIncreaseButton()
+        await increaseButton.click()
     }
 
     async decreaseAmount() {
-        await this.row.getByTestId('line-qty-decrease').click()
+        const decreaseButton = this.getDecreaseButton()
+        await decreaseButton.click()
+    }
+
+    private getIncreaseButton():Locator {
+        return this.row.getByTestId('line-qty-increase')
+    }
+
+    getDecreaseButton():Locator {
+        return this.row.getByTestId('line-qty-decrease')
     }
 }
