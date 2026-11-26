@@ -20,44 +20,36 @@ type GetFaqOperation = `GET ${typeof FAQ_PATH}`
 export type GetFaqResponses = JsonResponses<'v1', GetFaqOperation>
 
 type GetVersionsOperation = `GET ${typeof VERSIONS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetVersionsResponses = Omit<JsonResponses<'v1', GetVersionsOperation>, 200> & { 200: { version: "v1" | "v2"; status: "deprecated" | "current"; sunset: string | null; basePath: string; document: string; mediaType?: string }[] }
 
 type GetOpenApiV1JsonOperation = `GET ${typeof V1_OPENAPI_JSON_PATH}`
 export type GetOpenApiV1JsonResponses = JsonResponses<'v1', GetOpenApiV1JsonOperation>
 
 type GetOpenApiV1YamlOperation = `GET ${typeof V1_OPENAPI_YAML_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetOpenApiV1YamlResponses = Omit<JsonResponses<'v1', GetOpenApiV1YamlOperation>, 200> & { 200: never }
 
 type GetOpenApiV2JsonOperation = `GET ${typeof V2_OPENAPI_JSON_PATH}`
 export type GetOpenApiV2JsonResponses = JsonResponses<'v1', GetOpenApiV2JsonOperation>
 
 type GetOpenApiV2YamlOperation = `GET ${typeof V2_OPENAPI_YAML_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetOpenApiV2YamlResponses = Omit<JsonResponses<'v1', GetOpenApiV2YamlOperation>, 200> & { 200: never }
 
 type GetOpenApiYamlOperation = `GET ${typeof OPENAPI_YAML_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetOpenApiYamlResponses = Omit<JsonResponses<'v1', GetOpenApiYamlOperation>, 200> & { 200: never }
 
 type ListSchemasOperation = `GET ${typeof SCHEMAS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListSchemasResponses = Omit<JsonResponses<'v1', ListSchemasOperation>, 200> & { 200: { version: "v1" | "v2"; name: string; url: string }[] }
 
 type GetSchemaOperation = `GET ${typeof SCHEMAS_VERSION_FILE_PATH}`
 export type GetSchemaResponses = JsonResponses<'v1', GetSchemaOperation>
 
 type GetJobOperation = `GET ${typeof JOBS_ID_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetJobResponses = Omit<JsonResponses<'v1', GetJobOperation>, 200> & { 200: { id: string; kind: string; status: string; progress: number; result: unknown; error: unknown; createdAt: string; finishedAt: string | null; links: { self: string; download?: string } } }
 
 type GetLocaleOperation = `GET ${typeof I18N_FILE_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetLocaleResponses = Omit<JsonResponses<'v1', GetLocaleOperation>, 200> & { 200: Record<string, string> }
 
 type ListLocalesOperation = `GET ${typeof I18N_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListLocalesResponses = Omit<JsonResponses<'v1', ListLocalesOperation>, 200> & { 200: { locale: string; url: string; missing: number }[] }
 
 type GetOpenApiJsonOperation = `GET ${typeof OPENAPI_JSON_PATH}`

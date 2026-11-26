@@ -37,21 +37,16 @@ type ResetUserPasswordOperation = `POST ${typeof ADMIN_USERS_ID_PASSWORD_RESET_P
 export type ResetUserPasswordResponses = JsonResponses<'v1', ResetUserPasswordOperation>
 
 type ListPermissionsOperation = `GET ${typeof ADMIN_PERMISSIONS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListPermissionsResponses = Omit<JsonResponses<'v1', ListPermissionsOperation>, 200> & { 200: { roles: Record<string, string[]>; permissions: Record<string, string>; scopes: Record<string, string>; endpoints: { method: string; path: string; permission: string; scope: string | null }[] } }
 
 type CreateAdminTokenOperation = `POST ${typeof ADMIN_TOKEN_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type CreateAdminTokenResponses = Omit<JsonResponses<'v1', CreateAdminTokenOperation>, 200> & { 200: { token: string; tokenType: "Bearer"; expiresIn: number } }
 
 type GetAdminProfileOperation = `GET ${typeof ADMIN_ME_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetAdminProfileResponses = Omit<JsonResponses<'v1', GetAdminProfileOperation>, 200> & { 200: { id: number; name: string; email: string; role: string; via: "token" | "session" } }
 
 type UpdateRoleOperation = `PUT ${typeof ADMIN_ROLES_ROLE_PATH}`
-// Request fields come from the ShopLab handler.
 export type UpdateRoleBody = { permissions: string[] }
-// Response verified against the ShopLab handler and its serializer.
 export type UpdateRoleResponses = Omit<JsonResponses<'v1', UpdateRoleOperation>, 200> & { 200: { role: string; permissions: string[] } }
 
 export class AdminUsersApi {

@@ -71,75 +71,63 @@ type WebhookDelivery = {
 
 
 type ListWebhooksOperation = `GET ${typeof ADMIN_WEBHOOKS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListWebhooksResponses = Omit<JsonResponses<'v1', ListWebhooksOperation>, 200> & { 200: Webhook[] }
 
 type CreateWebhookOperation = `POST ${typeof ADMIN_WEBHOOKS_PATH}`
-// Request fields come from the ShopLab handler.
 export type CreateWebhookBody = { url: string; events: string[]; enabled?: boolean; description?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type CreateWebhookResponses = Omit<JsonResponses<'v1', CreateWebhookOperation>, 200> & { 201: Webhook & { secret: string } }
 
 type GetWebhookOperation = `GET ${typeof ADMIN_WEBHOOKS_ID_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetWebhookResponses = Omit<JsonResponses<'v1', GetWebhookOperation>, 200> & { 200: Webhook }
 
 type UpdateWebhookOperation = `PATCH ${typeof ADMIN_WEBHOOKS_ID_PATH}`
-// Request fields come from the ShopLab handler.
 export type UpdateWebhookBody = Partial<CreateWebhookBody>
-// Response verified against the ShopLab handler and its serializer.
 export type UpdateWebhookResponses = Omit<JsonResponses<'v1', UpdateWebhookOperation>, 200> & { 200: Webhook }
 
 type DeleteWebhookOperation = `DELETE ${typeof ADMIN_WEBHOOKS_ID_PATH}`
 export type DeleteWebhookResponses = JsonResponses<'v1', DeleteWebhookOperation>
 
 type ListWebhookDeliveriesOperation = `GET ${typeof ADMIN_WEBHOOKS_ID_DELIVERIES_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListWebhookDeliveriesResponses = Omit<JsonResponses<'v1', ListWebhookDeliveriesOperation>, 200> & { 200: WebhookDelivery[] }
 
 type RedeliverWebhookOperation = `POST ${typeof ADMIN_WEBHOOKS_ID_DELIVERIES_DELIVERYID_REDELIVER_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type RedeliverWebhookResponses = Omit<JsonResponses<'v1', RedeliverWebhookOperation>, 200> & { 202: WebhookDelivery }
 
 type RotateWebhookSecretOperation = `POST ${typeof ADMIN_WEBHOOKS_ID_ROTATE_SECRET_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type RotateWebhookSecretResponses = Omit<JsonResponses<'v1', RotateWebhookSecretOperation>, 200> & { 200: Webhook & { secret: string } }
 
 type SendTestWebhookOperation = `POST ${typeof ADMIN_WEBHOOKS_ID_TEST_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type SendTestWebhookResponses = Omit<JsonResponses<'v1', SendTestWebhookOperation>, 200> & { 202: WebhookDelivery }
 
 type ListApiKeysOperation = `GET ${typeof ADMIN_API_KEYS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListApiKeysResponses = Omit<JsonResponses<'v1', ListApiKeysOperation>, 200> & { 200: ApiKey[] }
 
 type CreateApiKeyOperation = `POST ${typeof ADMIN_API_KEYS_PATH}`
-// Request fields come from the ShopLab handler.
 export type CreateApiKeyBody = { name: string; scopes: string[]; expiresAt?: string | null }
-// Response verified against the ShopLab handler and its serializer.
 export type CreateApiKeyResponses = Omit<JsonResponses<'v1', CreateApiKeyOperation>, 200> & { 201: ApiKey & { key: string; clientId: string } }
 
 type RevokeApiKeyOperation = `DELETE ${typeof ADMIN_API_KEYS_ID_PATH}`
 export type RevokeApiKeyResponses = JsonResponses<'v1', RevokeApiKeyOperation>
 
 type StartImportOperation = `POST ${typeof ADMIN_IMPORTS_PATH}`
-export type StartImportUpload = { file: UploadFile; mode?: string; dryRun?: boolean; kind?: "inventory" | "products"; delimiter?: "," | ";" }
-// Response verified against the ShopLab handler and its serializer.
+export type StartImportParams = { dryRun?: boolean; delimiter?: ',' | ';' }
+export type StartImportUpload = StartImportParams & {
+    file: UploadFile
+    mode?: 'create' | 'update' | 'upsert'
+    kind?: 'inventory' | 'products'
+}
 export type StartImportResponses = Omit<JsonResponses<'v1', StartImportOperation>, 200> & { 202: CsvImport }
 
 type GetSampleImportOperation = `GET ${typeof ADMIN_IMPORTS_SAMPLES_NAME_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetSampleImportResponses = Omit<JsonResponses<'v1', GetSampleImportOperation>, 200> & { 200: never }
 
 type GetImportOperation = `GET ${typeof ADMIN_IMPORTS_ID_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetImportResponses = Omit<JsonResponses<'v1', GetImportOperation>, 200> & { 200: CsvImport }
 
 type CancelImportOperation = `DELETE ${typeof ADMIN_IMPORTS_ID_PATH}`
 export type CancelImportResponses = JsonResponses<'v1', CancelImportOperation>
 
 type GetImportErrorsOperation = `GET ${typeof ADMIN_IMPORTS_ID_ERRORS_CSV_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetImportErrorsResponses = Omit<JsonResponses<'v1', GetImportErrorsOperation>, 200> & { 200: never }
 
 export class AdminIntegrationsApi {
@@ -193,8 +181,8 @@ export class AdminIntegrationsApi {
         return this.request.delete(ADMIN_API_KEYS_ID_PATH.replace('{id}', encodeURIComponent(id)))
     }
 
-    startImport(upload: StartImportUpload): Promise<APIResponse> {
-        return this.request.post(ADMIN_IMPORTS_PATH, { multipart: upload })
+    startImport(upload: StartImportUpload, params?: StartImportParams): Promise<APIResponse> {
+        return this.request.post(ADMIN_IMPORTS_PATH, { multipart: upload, params })
     }
 
     getSampleImport(name: string): Promise<APIResponse> {

@@ -9,9 +9,7 @@ export type CreateChallengeBody = JsonRequest<'v1', CreateChallengeOperation>
 export type CreateChallengeResponses = JsonResponses<'v1', CreateChallengeOperation>
 
 type VerifyChallengeOperation = `POST ${typeof CHALLENGE_VERIFY_PATH}`
-// Request fields come from the ShopLab handler.
 export type VerifyChallengeBody = { selected: number[] }
-// Response verified against the ShopLab handler and its serializer.
 export type VerifyChallengeResponses = Omit<JsonResponses<'v1', VerifyChallengeOperation>, 200> & { 200: { token: string; verified: true; bypassed: boolean } }
 
 export class ChallengeApi {

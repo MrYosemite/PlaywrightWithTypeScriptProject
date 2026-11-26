@@ -55,27 +55,20 @@ export type AdjustInventoryBody = JsonRequest<'v1', AdjustInventoryOperation>
 export type AdjustInventoryResponses = JsonResponses<'v1', AdjustInventoryOperation>
 
 type GetSearchStatusOperation = `GET ${typeof ADMIN_SEARCH_STATUS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetSearchStatusResponses = Omit<JsonResponses<'v1', GetSearchStatusOperation>, 200> & { 200: { documents: number; pendingDocuments: number; lagMs: number; pending: { productId: number; sku: string; indexedAt?: string }[]; at: string } }
 
 type ListModerationItemsOperation = `GET ${typeof ADMIN_MODERATION_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListModerationItemsResponses = Omit<JsonResponses<'v1', ListModerationItemsOperation>, 200> & { 200: ModerationItem[] }
 
 type ModerateItemOperation = `POST ${typeof ADMIN_MODERATION_ID_PATH}`
-// Request fields come from the ShopLab handler.
 export type ModerateItemBody = { decision: "approve"; reason?: string } | { decision: "reject"; reason: string }
-// Response verified against the ShopLab handler and its serializer.
 export type ModerateItemResponses = Omit<JsonResponses<'v1', ModerateItemOperation>, 200> & { 200: ModerationItem }
 
 type ListPromotionsOperation = `GET ${typeof ADMIN_PROMOTIONS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListPromotionsResponses = Omit<JsonResponses<'v1', ListPromotionsOperation>, 200> & { 200: Promotion[] }
 
 type CreatePromotionOperation = `POST ${typeof ADMIN_PROMOTIONS_PATH}`
-// Request fields come from the ShopLab handler.
 export type CreatePromotionBody = { code: string; percent: number; startsAt: string; endsAt: string; name?: string; timeZone?: string; banner?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type CreatePromotionResponses = Omit<JsonResponses<'v1', CreatePromotionOperation>, 200> & { 201: { id: number; name: string; code: string; percent: number; startsAt: string; endsAt: string; timeZone: string; banner: string; status: "scheduled" | "active" } }
 
 export class AdminCatalogueApi {

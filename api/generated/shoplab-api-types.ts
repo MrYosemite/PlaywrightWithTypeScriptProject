@@ -1,10 +1,3 @@
-/**
- * Generated from the current ShopLab OpenAPI documents.
- * unknown means the document does not establish the shape at that position.
- * An optional requestBody indicates that the server does not require the body.
- * Formats, length limits and conditional rules still require runtime validation.
- */
-
 export namespace PublicV1 {
     export interface Schemas {
         "CartGiftOptions": { "giftWrap": boolean; "message": string }
@@ -117,7 +110,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/auth/logout": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -216,7 +208,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/users/me/sessions/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": string }
             responses: {
@@ -273,7 +264,6 @@ export namespace PublicV1 {
             }
         }
         "PUT /api/users/me/wishlist/{productId}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "productId": number }
             responses: {
@@ -286,7 +276,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/users/me/wishlist/{productId}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "productId": number }
             responses: {
@@ -360,7 +349,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/users/me/avatar": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -384,7 +372,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/users/me/addresses/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -442,7 +429,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/users/me/mfa/totp": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -542,7 +528,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/newsletter/unsubscribe": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -588,7 +573,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/users/me/cards": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -601,7 +585,6 @@ export namespace PublicV1 {
             }
         }
         "PUT /api/users/me/cards/{id}/default": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -616,7 +599,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/users/me/cards/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -628,7 +610,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/users/me/data-export": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -664,7 +645,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/users/me/deletion": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -746,7 +726,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/reviews/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -802,7 +781,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/cart": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -840,7 +818,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/cart/items/{lineId}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "lineId": string }
             responses: {
@@ -862,7 +839,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/cart/promo": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": Schemas["Cart"] }
@@ -947,7 +923,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/payment-intents/{id}/cancel": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": string }
             responses: {
@@ -1220,7 +1195,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/admin/products/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1233,7 +1207,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/products/{id}/restore": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1379,7 +1352,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/admin/users/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1394,7 +1366,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/users/{id}/password-reset": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1508,7 +1479,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/webhooks": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -1534,7 +1504,6 @@ export namespace PublicV1 {
             }
         }
         "PATCH /api/admin/webhooks/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1550,7 +1519,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/admin/webhooks/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1575,7 +1543,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/webhooks/{id}/deliveries/{deliveryId}/redeliver": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number; "deliveryId": string }
             responses: {
@@ -1591,7 +1558,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/webhooks/{id}/rotate-secret": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1607,7 +1573,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/webhooks/{id}/test": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1633,7 +1598,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/api-keys": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -1647,7 +1611,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/admin/api-keys/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1660,7 +1623,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/imports": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -1698,7 +1660,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/admin/imports/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1745,7 +1706,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/orders/{id}/refunds": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -1931,7 +1891,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/events": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -1987,7 +1946,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/oauth/token": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2000,7 +1958,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/payments/webhook": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2022,7 +1979,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/graphql": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2101,7 +2057,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/reviews/{id}/helpful": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -2351,7 +2306,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/payments/authorise": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2403,7 +2357,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/me/avatar": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2416,7 +2369,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/me/sessions": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -2426,7 +2378,6 @@ export namespace PublicV1 {
             }
         }
         "PUT /api/me/notification-topics": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2474,7 +2425,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/wishlist/boards/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -2514,7 +2464,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/wishlist/boards/{id}/items/{productId}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number; "productId": number }
             responses: {
@@ -2526,7 +2475,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/returns/{id}/photos": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -2563,7 +2511,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/returns/{id}/photos/{photoId}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number; "photoId": string }
             responses: {
@@ -2575,7 +2522,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/returns/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -2601,7 +2547,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/account/export": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2636,7 +2581,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/account/clear-site-data": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2672,7 +2616,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/support/human-check": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2685,7 +2628,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/challenge/verify": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2719,7 +2661,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/me/passkeys/options": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": { "challenge": string; "rp": { "name": string }; "user": { "id": string; "name": string; "displayName": string }; "pubKeyCredParams": Array<{ "type": "public-key"; "alg": number }>; "timeout": number; "attestation": "none"; "authenticatorSelection": { "residentKey": "preferred"; "userVerification": "preferred" }; "excludeCredentials": Array<{ "type": "public-key"; "id": string }> } }
@@ -2729,7 +2670,6 @@ export namespace PublicV1 {
             }
         }
         "DELETE /api/me/passkeys/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": string }
             responses: {
@@ -2741,7 +2681,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/auth/passkey/options": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": { "challenge": string; "timeout": number; "userVerification": "preferred" } }
@@ -2782,7 +2721,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/token": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2888,7 +2826,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/moderation/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -2914,7 +2851,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/fulfilment/{id}/move": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -2940,7 +2876,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/promotions": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -2954,7 +2889,6 @@ export namespace PublicV1 {
             }
         }
         "PUT /api/admin/roles/{role}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "role": string }
             responses: {
@@ -2970,7 +2904,6 @@ export namespace PublicV1 {
             }
         }
         "PUT /api/admin/templates/{key}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "key": string }
             responses: {
@@ -2986,7 +2919,6 @@ export namespace PublicV1 {
             }
         }
         "POST /api/admin/templates/{key}/send": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "key": string }
             responses: {
@@ -3353,14 +3285,12 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/latency": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
             }
         }
         "DELETE /test/latency/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": string }
             responses: {
@@ -3383,14 +3313,12 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/faults": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
             }
         }
         "DELETE /test/faults/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": string }
             responses: {
@@ -3413,7 +3341,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/clock": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": Schemas["Clock"] }
@@ -3450,7 +3377,6 @@ export namespace TestSupport {
             }
         }
         "PUT /test/flags/{name}/users/{userId}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "name": string; "userId": string }
             responses: {
@@ -3461,7 +3387,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/flags/{name}/users/{userId}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "name": string; "userId": string }
             responses: {
@@ -3470,7 +3395,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/flags/cookie": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -3493,7 +3417,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/bugs": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": Array<Schemas["Bug"]> }
@@ -3518,7 +3441,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/emails": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -3558,7 +3480,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/mailbox": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -3590,7 +3511,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/users/{id}/unlock": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -3605,7 +3525,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/challenge-bypass": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": { "name": "sl_challenge_bypass"; "value": string; "path"?: string; "hint"?: string } }
@@ -3618,7 +3537,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/sessions/expire": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -3661,14 +3579,12 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/echo": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": Schemas["Echo"] }
             }
         }
         "POST /test/namespaces": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -3691,7 +3607,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/namespaces/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -3700,7 +3615,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/namespaces/{id}/cookie": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -3734,7 +3648,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/users/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -3743,7 +3656,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/sessions": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -3752,7 +3664,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/sessions/{sid}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "sid": string }
             responses: {
@@ -3761,7 +3672,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/carts": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -3770,7 +3680,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/carts/{sid}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "sid": string }
             responses: {
@@ -3779,7 +3688,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/products": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -3788,7 +3696,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/products/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -3811,7 +3718,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/orders/{id}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -3838,7 +3744,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/client-errors": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -3851,7 +3756,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/events": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void
@@ -3864,7 +3768,6 @@ export namespace TestSupport {
             }
         }
         "PUT /test/experiments/{key}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "key": string }
             responses: {
@@ -3875,7 +3778,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/webhook-sink/{name}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "name": string }
             responses: {
@@ -3894,7 +3796,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/webhook-sink/{name}": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "name": string }
             responses: {
@@ -3903,7 +3804,6 @@ export namespace TestSupport {
             }
         }
         "PUT /test/webhook-sink/{name}/behaviour": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "name": string }
             responses: {
@@ -3920,7 +3820,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/payments/{id}/settle": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             pathParameters: { "id": number }
             responses: {
@@ -3937,7 +3836,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/provider-states": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -3978,7 +3876,6 @@ export namespace TestSupport {
             }
         }
         "POST /test/perf/reset-counters": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 200: { "application/json": unknown }
@@ -4001,7 +3898,6 @@ export namespace TestSupport {
             }
         }
         "DELETE /test/sms": {
-            /** No schema published; verify whether this operation accepts a body. */
             requestBody: unknown
             responses: {
                 204: void

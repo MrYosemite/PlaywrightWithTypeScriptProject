@@ -73,9 +73,9 @@ type UpdateProfileOperation = `PATCH ${typeof USERS_ME_PATH}`
 export type UpdateProfileBody = JsonRequest<'v1', UpdateProfileOperation>
 export type UpdateProfileResponses = JsonResponses<'v1', UpdateProfileOperation>
 
-type DeactivateAccountOperation = `DELETE ${typeof USERS_ME_PATH}`
-export type DeactivateAccountBody = JsonRequest<'v1', DeactivateAccountOperation>
-export type DeactivateAccountResponses = JsonResponses<'v1', DeactivateAccountOperation>
+type DeleteAccountImmediatelyOperation = `DELETE ${typeof USERS_ME_PATH}`
+export type DeleteAccountImmediatelyBody = JsonRequest<'v1', DeleteAccountImmediatelyOperation>
+export type DeleteAccountImmediatelyResponses = JsonResponses<'v1', DeleteAccountImmediatelyOperation>
 
 type ChangePasswordOperation = `POST ${typeof USERS_ME_PASSWORD_PATH}`
 export type ChangePasswordBody = JsonRequest<'v1', ChangePasswordOperation>
@@ -125,7 +125,6 @@ type DeleteAddressOperation = `DELETE ${typeof USERS_ME_ADDRESSES_ID_PATH}`
 export type DeleteAddressResponses = JsonResponses<'v1', DeleteAddressOperation>
 
 type GetMfaOperation = `GET ${typeof USERS_ME_MFA_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetMfaResponses = Omit<JsonResponses<'v1', GetMfaOperation>, 200> & { 200: MfaSettings }
 
 type DisableMfaOperation = `DELETE ${typeof USERS_ME_MFA_PATH}`
@@ -133,40 +132,32 @@ export type DisableMfaBody = JsonRequest<'v1', DisableMfaOperation>
 export type DisableMfaResponses = JsonResponses<'v1', DisableMfaOperation>
 
 type StartTotpOperation = `POST ${typeof USERS_ME_MFA_TOTP_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type StartTotpResponses = Omit<JsonResponses<'v1', StartTotpOperation>, 200> & { 201: { method: "totp"; secret: string; otpauthUrl: string; qrCodeUrl: string } }
 
 type GetTotpQrOperation = `GET ${typeof USERS_ME_MFA_QR_SVG_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetTotpQrResponses = Omit<JsonResponses<'v1', GetTotpQrOperation>, 200> & { 200: never }
 
 type ConfirmTotpOperation = `POST ${typeof USERS_ME_MFA_TOTP_CONFIRM_PATH}`
 export type ConfirmTotpBody = JsonRequest<'v1', ConfirmTotpOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type ConfirmTotpResponses = Omit<JsonResponses<'v1', ConfirmTotpOperation>, 200> & { 200: MfaSettings & { recoveryCodes: string[] } }
 
 type StartSmsMfaOperation = `POST ${typeof USERS_ME_MFA_SMS_PATH}`
 export type StartSmsMfaBody = JsonRequest<'v1', StartSmsMfaOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type StartSmsMfaResponses = Omit<JsonResponses<'v1', StartSmsMfaOperation>, 200> & { 201: { method: "sms"; phone: string; sent: true } }
 
 type ConfirmSmsMfaOperation = `POST ${typeof USERS_ME_MFA_SMS_CONFIRM_PATH}`
 export type ConfirmSmsMfaBody = JsonRequest<'v1', ConfirmSmsMfaOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type ConfirmSmsMfaResponses = Omit<JsonResponses<'v1', ConfirmSmsMfaOperation>, 200> & { 200: ConfirmTotpResponses[200] }
 
 type RegenerateRecoveryCodesOperation = `POST ${typeof USERS_ME_MFA_RECOVERY_CODES_PATH}`
 export type RegenerateRecoveryCodesBody = JsonRequest<'v1', RegenerateRecoveryCodesOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type RegenerateRecoveryCodesResponses = Omit<JsonResponses<'v1', RegenerateRecoveryCodesOperation>, 200> & { 200: ConfirmTotpResponses[200] }
 
 type GetNotificationsOperation = `GET ${typeof USERS_ME_NOTIFICATIONS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetNotificationsResponses = Omit<JsonResponses<'v1', GetNotificationsOperation>, 200> & { 200: Notifications }
 
 type UpdateNotificationsOperation = `PUT ${typeof USERS_ME_NOTIFICATIONS_PATH}`
 export type UpdateNotificationsBody = JsonRequest<'v1', UpdateNotificationsOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type UpdateNotificationsResponses = Omit<JsonResponses<'v1', UpdateNotificationsOperation>, 200> & { 200: Notifications }
 
 type RequestEmailChangeOperation = `POST ${typeof USERS_ME_EMAIL_PATH}`
@@ -178,28 +169,22 @@ export type ConfirmEmailChangeBody = JsonRequest<'v1', ConfirmEmailChangeOperati
 export type ConfirmEmailChangeResponses = JsonResponses<'v1', ConfirmEmailChangeOperation>
 
 type ListCardsOperation = `GET ${typeof USERS_ME_CARDS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListCardsResponses = Omit<JsonResponses<'v1', ListCardsOperation>, 200> & { 200: SavedCard[] }
 
 type AddCardOperation = `POST ${typeof USERS_ME_CARDS_PATH}`
-// Request fields come from the ShopLab handler.
 export type AddCardBody = { number: string; expMonth: number | string; expYear: number | string; cvc: string; name?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type AddCardResponses = Omit<JsonResponses<'v1', AddCardOperation>, 200> & { 201: SavedCard }
 
 type SetDefaultCardOperation = `PUT ${typeof USERS_ME_CARDS_ID_DEFAULT_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type SetDefaultCardResponses = Omit<JsonResponses<'v1', SetDefaultCardOperation>, 200> & { 200: SavedCard }
 
 type DeleteCardOperation = `DELETE ${typeof USERS_ME_CARDS_ID_PATH}`
 export type DeleteCardResponses = JsonResponses<'v1', DeleteCardOperation>
 
 type RequestDataExportOperation = `POST ${typeof USERS_ME_DATA_EXPORT_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type RequestDataExportResponses = Omit<JsonResponses<'v1', RequestDataExportOperation>, 200 | 202> & { 200: { id: string; status: "succeeded"; download: string }; 202: { id: string; status: string; poll: string } }
 
 type GetDataExportOperation = `GET ${typeof USERS_ME_DATA_EXPORT_JOBID_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetDataExportResponses = Omit<JsonResponses<'v1', GetDataExportOperation>, 200> & { 200: never }
 
 type DeleteAccountOperation = `POST ${typeof USERS_ME_DELETION_PATH}`
@@ -210,35 +195,27 @@ type CancelAccountDeletionOperation = `DELETE ${typeof USERS_ME_DELETION_PATH}`
 export type CancelAccountDeletionResponses = JsonResponses<'v1', CancelAccountDeletionOperation>
 
 type ListRecordedEventsOperation = `GET ${typeof USERS_ME_EVENTS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListRecordedEventsResponses = Omit<JsonResponses<'v1', ListRecordedEventsOperation>, 200> & { 200: { id: number; name: string; props: Record<string, unknown>; anonId: string; userId: number; ts: string; requestId: string }[] }
 
 type PreflightAccountProfileOperation = `OPTIONS ${typeof ME_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type PreflightAccountProfileResponses = Omit<JsonResponses<'v1', PreflightAccountProfileOperation>, 200> & { 204: never }
 
 type GetAccountProfileOperation = `GET ${typeof ME_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetAccountProfileResponses = Omit<JsonResponses<'v1', GetAccountProfileOperation>, 200> & { 200: AccountProfile }
 
 type UpdateAccountProfileOperation = `PATCH ${typeof ME_PATH}`
 export type UpdateAccountProfileBody = JsonRequest<'v1', UpdateAccountProfileOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type UpdateAccountProfileResponses = Omit<JsonResponses<'v1', UpdateAccountProfileOperation>, 200> & { 200: AccountProfile }
 
 type UploadAccountAvatarOperation = `POST ${typeof ME_AVATAR_PATH}`
 export type UploadAccountAvatarUpload = { avatar: UploadFile }
-// Response verified against the ShopLab handler and its serializer.
 export type UploadAccountAvatarResponses = Omit<JsonResponses<'v1', UploadAccountAvatarOperation>, 200> & { 201: { avatarUrl: string; size: number; type: "image/png" | "image/jpeg" } }
 
 type RevokeAllSessionsOperation = `DELETE ${typeof ME_SESSIONS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type RevokeAllSessionsResponses = Omit<JsonResponses<'v1', RevokeAllSessionsOperation>, 204> & { 200: { signedOut: number } }
 
 type UpdateNotificationTopicsOperation = `PUT ${typeof ME_NOTIFICATION_TOPICS_PATH}`
-// Request fields come from the ShopLab handler.
 export type UpdateNotificationTopicsBody = Record<string, boolean>
-// Response verified against the ShopLab handler and its serializer.
 export type UpdateNotificationTopicsResponses = Omit<JsonResponses<'v1', UpdateNotificationTopicsOperation>, 200> & { 200: Record<string, boolean> }
 
 type ListWishlistBoardsOperation = `GET ${typeof WISHLIST_BOARDS_PATH}`
@@ -267,19 +244,15 @@ type RemoveWishlistBoardItemOperation = `DELETE ${typeof WISHLIST_BOARDS_ID_ITEM
 export type RemoveWishlistBoardItemResponses = JsonResponses<'v1', RemoveWishlistBoardItemOperation>
 
 type CreateAccountExportOperation = `POST ${typeof ACCOUNT_EXPORT_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type CreateAccountExportResponses = Omit<JsonResponses<'v1', CreateAccountExportOperation>, 200> & { 202: AccountExport }
 
 type GetAccountExportOperation = `GET ${typeof ACCOUNT_EXPORT_ID_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetAccountExportResponses = Omit<JsonResponses<'v1', GetAccountExportOperation>, 200> & { 200: AccountExport }
 
 type DownloadAccountExportOperation = `GET ${typeof ACCOUNT_EXPORT_ID_DOWNLOAD_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type DownloadAccountExportResponses = Omit<JsonResponses<'v1', DownloadAccountExportOperation>, 200> & { 200: never }
 
 type ClearSiteDataOperation = `POST ${typeof ACCOUNT_CLEAR_SITE_DATA_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ClearSiteDataResponses = Omit<JsonResponses<'v1', ClearSiteDataOperation>, 200> & { 204: never }
 
 export type DeleteAccountRequestBody = DeleteAccountBody
@@ -296,7 +269,7 @@ export class UsersApi {
         return this.request.patch(USERS_ME_PATH, { data: body })
     }
 
-    deactivateAccount(body: DeactivateAccountBody): Promise<APIResponse> {
+    deleteAccountImmediately(body: DeleteAccountImmediatelyBody): Promise<APIResponse> {
         return this.request.delete(USERS_ME_PATH, { data: body })
     }
 

@@ -28,13 +28,10 @@ export type SendArticleFeedbackBody = JsonRequest<'v1', SendArticleFeedbackOpera
 export type SendArticleFeedbackResponses = JsonResponses<'v1', SendArticleFeedbackOperation>
 
 type GetHumanCheckOperation = `GET ${typeof SUPPORT_HUMAN_CHECK_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetHumanCheckResponses = Omit<JsonResponses<'v1', GetHumanCheckOperation>, 200> & { 200: { level: string; bypassed: boolean; tiles: { index: number; label: string }[] | null } }
 
 type SubmitHumanCheckOperation = `POST ${typeof SUPPORT_HUMAN_CHECK_PATH}`
-// Request fields come from the ShopLab handler.
 export type SubmitHumanCheckBody = { kind: "checkbox"; checked: boolean; durationMs: number } | { kind: "tiles"; selected: number[] } | { kind: "slider"; position: number }
-// Response verified against the ShopLab handler and its serializer.
 export type SubmitHumanCheckResponses = Omit<JsonResponses<'v1', SubmitHumanCheckOperation>, 200> & { 201: { token: string; kind: SubmitHumanCheckBody["kind"]; bypassed: boolean } }
 
 export class SupportApi {

@@ -74,7 +74,6 @@ export type SetFlagsBody = JsonRequest<'test', SetFlagsOperation>
 export type SetFlagsResponses = JsonResponses<'test', SetFlagsOperation>
 
 type GetFlagCatalogueOperation = `GET ${typeof TEST_FLAGS_CATALOGUE_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetFlagCatalogueResponses = Omit<JsonResponses<'test', GetFlagCatalogueOperation>, 200> & { 200: FlagCatalogueEntry[] }
 
 type SetFlagOperation = `PUT ${typeof TEST_FLAGS_NAME_PATH}`
@@ -82,18 +81,14 @@ export type SetFlagBody = JsonRequest<'test', SetFlagOperation>
 export type SetFlagResponses = JsonResponses<'test', SetFlagOperation>
 
 type SetUserFlagOperation = `PUT ${typeof TEST_FLAGS_NAME_USERS_USERID_PATH}`
-// Request fields come from the ShopLab handler.
 export type SetUserFlagBody = { value: boolean | string | number | null }
-// Response verified against the ShopLab handler and its serializer.
 export type SetUserFlagResponses = Omit<JsonResponses<'test', SetUserFlagOperation>, 200> & { 200: { userId: number; flags: Record<string, unknown> } }
 
 type DeleteUserFlagOperation = `DELETE ${typeof TEST_FLAGS_NAME_USERS_USERID_PATH}`
 export type DeleteUserFlagResponses = JsonResponses<'test', DeleteUserFlagOperation>
 
 type SetFlagCookieOperation = `POST ${typeof TEST_FLAGS_COOKIE_PATH}`
-// Request fields come from the ShopLab handler.
 export type SetFlagCookieBody = { flags?: Record<string, boolean | string | number | null> }
-// Response verified against the ShopLab handler and its serializer.
 export type SetFlagCookieResponses = Omit<JsonResponses<'test', SetFlagCookieOperation>, 200> & { 200: { name: "sl_flags"; value: string; path: "/"; flags: Record<string, unknown>; header: string } }
 
 type GetOpenApiOperation = `GET ${typeof TEST_OPENAPI_JSON_PATH}`
@@ -101,30 +96,25 @@ export type GetOpenApiResponses = JsonResponses<'test', GetOpenApiOperation>
 
 type EchoGetOperation = `GET ${typeof TEST_ECHO_PATH}`
 export type EchoGetParams = Record<string, string | number | boolean>
-// Response verified against the ShopLab handler and its serializer.
 export type EchoGetResponses = Omit<JsonResponses<'test', EchoGetOperation>, 200> & { 200: EchoResponse }
 
 type EchoPostOperation = `POST ${typeof TEST_ECHO_PATH}`
 export type EchoPostParams = Record<string, string | number | boolean>
 export type EchoPostBody = JsonRequest<'test', EchoPostOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type EchoPostResponses = Omit<JsonResponses<'test', EchoPostOperation>, 200> & { 200: EchoResponse }
 
 type EchoPutOperation = `PUT ${typeof TEST_ECHO_PATH}`
 export type EchoPutParams = Record<string, string | number | boolean>
 export type EchoPutBody = JsonRequest<'test', EchoPutOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type EchoPutResponses = Omit<JsonResponses<'test', EchoPutOperation>, 200> & { 200: EchoResponse }
 
 type EchoPatchOperation = `PATCH ${typeof TEST_ECHO_PATH}`
 export type EchoPatchParams = Record<string, string | number | boolean>
 export type EchoPatchBody = JsonRequest<'test', EchoPatchOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type EchoPatchResponses = Omit<JsonResponses<'test', EchoPatchOperation>, 200> & { 200: EchoResponse }
 
 type EchoDeleteOperation = `DELETE ${typeof TEST_ECHO_PATH}`
 export type EchoDeleteParams = Record<string, string | number | boolean>
-// Response verified against the ShopLab handler and its serializer.
 export type EchoDeleteResponses = Omit<JsonResponses<'test', EchoDeleteOperation>, 200> & { 200: EchoResponse }
 
 export class TestControlsApi {

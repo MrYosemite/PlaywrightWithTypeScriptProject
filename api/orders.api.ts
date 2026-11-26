@@ -51,7 +51,6 @@ export type RequestReturnBody = JsonRequest<'v1', RequestReturnOperation>
 export type RequestReturnResponses = JsonResponses<'v1', RequestReturnOperation>
 
 type ListOrderEventsOperation = `GET ${typeof ORDERS_ID_EVENTS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListOrderEventsResponses = Omit<JsonResponses<'v1', ListOrderEventsOperation>, 200> & { 200: never }
 
 type GetInvoiceOperation = `GET ${typeof ORDERS_ID_INVOICE_PDF_PATH}`
@@ -64,33 +63,26 @@ export type SetPickupCollectorResponses = JsonResponses<'v1', SetPickupCollector
 
 type UploadReturnPhotosOperation = `POST ${typeof RETURNS_ID_PHOTOS_PATH}`
 export type UploadReturnPhotosUpload = FormData
-// Response verified against the ShopLab handler and its serializer.
 export type UploadReturnPhotosResponses = Omit<JsonResponses<'v1', UploadReturnPhotosOperation>, 200> & { 201: ReturnPhoto[] }
 
 type ListReturnPhotosOperation = `GET ${typeof RETURNS_ID_PHOTOS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListReturnPhotosResponses = Omit<JsonResponses<'v1', ListReturnPhotosOperation>, 200> & { 200: ReturnPhoto[] }
 
 type GetReturnPhotoOperation = `GET ${typeof RETURNS_ID_PHOTOS_PHOTOID_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetReturnPhotoResponses = Omit<JsonResponses<'v1', GetReturnPhotoOperation>, 200> & { 200: never }
 
 type DeleteReturnPhotoOperation = `DELETE ${typeof RETURNS_ID_PHOTOS_PHOTOID_PATH}`
 export type DeleteReturnPhotoResponses = JsonResponses<'v1', DeleteReturnPhotoOperation>
 
 type UpdateReturnOperation = `POST ${typeof RETURNS_ID_PATH}`
-// Request fields come from the ShopLab handler.
 export type UpdateReturnBody = { items: { lineId: string; quantity: number; reason: string }[]; refundMethod: "original" | "store-credit" | "gift-card"; comment?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type UpdateReturnResponses = Omit<JsonResponses<'v1', UpdateReturnOperation>, 200> & { 201: { returnId: number; status: string; photos: number; refundMethod: UpdateReturnBody["refundMethod"]; order: PublicV1.Schemas["Order"] } }
 
 type GetOrderDocumentsOperation = `GET ${typeof ORDERS_ID_DOCUMENTS_PATH}`
 export type GetOrderDocumentsParams = { file: string }
-// Response verified against the ShopLab handler and its serializer.
 export type GetOrderDocumentsResponses = Omit<JsonResponses<'v1', GetOrderDocumentsOperation>, 200> & { 200: never }
 
 type GetPackingSlipOperation = `GET ${typeof ORDERS_ID_PACKING_SLIP_TXT_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetPackingSlipResponses = Omit<JsonResponses<'v1', GetPackingSlipOperation>, 200> & { 200: never }
 
 type ListOrdersV2Operation = `GET ${typeof V2_ORDERS_PATH}`

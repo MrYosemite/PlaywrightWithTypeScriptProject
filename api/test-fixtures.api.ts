@@ -36,7 +36,8 @@ type TestNamespace = {
     faultRules: number
     records: Record<string, number>
 }
-type TestUser = PublicV1.Schemas["User"] & { namespace: string | null }
+type TestUserRole = 'customer' | 'support' | 'catalogue_manager' | 'finance' | 'admin'
+type TestUser = Omit<PublicV1.Schemas['User'], 'role'> & { role: TestUserRole; namespace: string | null }
 type TestSessionCookie = { name: "sid"; value: string; path: "/"; httpOnly: true; sameSite: "Lax"; maxAge?: number }
 type EnrolledTestMfa =
     | { method: "totp"; secret: string; otpauthUrl: string; recoveryCodes: string[] }
@@ -63,66 +64,51 @@ type ExpireSessionsOperation = `POST ${typeof TEST_SESSIONS_EXPIRE_PATH}`
 export type ExpireSessionsResponses = JsonResponses<'test', ExpireSessionsOperation>
 
 type CreateNamespaceOperation = `POST ${typeof TEST_NAMESPACES_PATH}`
-// Request fields come from the ShopLab handler.
 export type CreateNamespaceBody = { name: string; ttlSeconds?: number }
-// Response verified against the ShopLab handler and its serializer.
 export type CreateNamespaceResponses = Omit<JsonResponses<'test', CreateNamespaceOperation>, 200> & { 201: TestNamespace }
 
 type ListNamespacesOperation = `GET ${typeof TEST_NAMESPACES_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListNamespacesResponses = Omit<JsonResponses<'test', ListNamespacesOperation>, 200> & { 200: TestNamespace[] }
 
 type GetNamespaceOperation = `GET ${typeof TEST_NAMESPACES_ID_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetNamespaceResponses = Omit<JsonResponses<'test', GetNamespaceOperation>, 200> & { 200: TestNamespace }
 
 type DeleteNamespaceOperation = `DELETE ${typeof TEST_NAMESPACES_ID_PATH}`
 export type DeleteNamespaceResponses = JsonResponses<'test', DeleteNamespaceOperation>
 
 type SetNamespaceCookieOperation = `POST ${typeof TEST_NAMESPACES_ID_COOKIE_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type SetNamespaceCookieResponses = Omit<JsonResponses<'test', SetNamespaceCookieOperation>, 200> & { 200: { name: "sl_ns"; value: string; path: "/"; httpOnly: false; sameSite: "Lax" } }
 
 type CreateUserOperation = `POST ${typeof TEST_USERS_PATH}`
-// Request fields come from the ShopLab handler.
-export type CreateUserBody = { email?: string; role?: string; status?: "active" | "locked" | "disabled" | "unverified"; password?: string; mfa?: "totp" | "sms"; phone?: string; firstName?: string; lastName?: string; displayName?: string; verified?: boolean; withAddress?: boolean | { line1?: string; city?: string; postalCode?: string; country?: string }; withWishlist?: number[]; withOrders?: (Partial<Pick<CreateOrderBody, "status" | "items" | "country">>)[] }
-// Response verified against the ShopLab handler and its serializer.
+export type CreateUserBody = { email?: string; role?: TestUserRole; status?: "active" | "locked" | "disabled" | "unverified"; password?: string; mfa?: "totp" | "sms"; phone?: string; firstName?: string; lastName?: string; displayName?: string; verified?: boolean; withAddress?: boolean | { line1?: string; city?: string; postalCode?: string; country?: string }; withWishlist?: number[]; withOrders?: (Partial<Pick<CreateOrderBody, "status" | "items" | "country">>)[] }
 export type CreateUserResponses = Omit<JsonResponses<'test', CreateUserOperation>, 201> & { 201: TestUser & { password: string; addressIds?: number[]; orderIds?: number[]; mfa?: EnrolledTestMfa } }
 
 type ListUsersOperation = `GET ${typeof TEST_USERS_PATH}`
 export type ListUsersParams = { namespace?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type ListUsersResponses = Omit<JsonResponses<'test', ListUsersOperation>, 200> & { 200: TestUser[] }
 
 type GetUserOperation = `GET ${typeof TEST_USERS_ID_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetUserResponses = Omit<JsonResponses<'test', GetUserOperation>, 200> & { 200: TestUser }
 
 type DeleteUserOperation = `DELETE ${typeof TEST_USERS_ID_PATH}`
 export type DeleteUserResponses = JsonResponses<'test', DeleteUserOperation>
 
 type CreateSessionOperation = `POST ${typeof TEST_SESSIONS_PATH}`
-// Request fields come from the ShopLab handler.
 export type CreateSessionBody = { userId: number; remember?: boolean }
-// Response verified against the ShopLab handler and its serializer.
 export type CreateSessionResponses = Omit<JsonResponses<'test', CreateSessionOperation>, 200> & { 201: { sid: string; userId: number; accessToken: string; refreshToken: string; expiresIn: number; cookie: TestSessionCookie; setCookie: string } }
 
 type DeleteSessionOperation = `DELETE ${typeof TEST_SESSIONS_SID_PATH}`
 export type DeleteSessionResponses = JsonResponses<'test', DeleteSessionOperation>
 
 type CreateCartOperation = `POST ${typeof TEST_CARTS_PATH}`
-// Request fields come from the ShopLab handler.
 export type CreateCartBody = { sessionId?: string; items: AddItemBody[]; promo?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type CreateCartResponses = Omit<JsonResponses<'test', CreateCartOperation>, 200> & { 201: { sessionId: string; cart: GetItemsResponses[200]; cookie: TestSessionCookie } }
 
 type ClearCartOperation = `DELETE ${typeof TEST_CARTS_SID_PATH}`
 export type ClearCartResponses = JsonResponses<'test', ClearCartOperation>
 
 type CreateProductOperation = `POST ${typeof TEST_PRODUCTS_PATH}`
-// Request fields come from the ShopLab handler.
 export type CreateProductBody = { name: string; price: number; stock?: number; category?: string; description?: string; options?: { name: string; values: string[] }[] }
-// Response verified against the ShopLab handler and its serializer.
 export type CreateProductResponses = Omit<JsonResponses<'test', CreateProductOperation>, 200> & { 201: PublicV1.Schemas["Product"] & { namespace: string | null } }
 
 type DeleteProductOperation = `DELETE ${typeof TEST_PRODUCTS_ID_PATH}`
@@ -130,12 +116,10 @@ export type DeleteProductResponses = JsonResponses<'test', DeleteProductOperatio
 
 type CreateOrderOperation = `POST ${typeof TEST_ORDERS_PATH}`
 export type CreateOrderBody = JsonRequest<'test', CreateOrderOperation>
-// Response verified against the ShopLab handler and its serializer.
 export type CreateOrderResponses = Omit<JsonResponses<'test', CreateOrderOperation>, 201> & { 201: PublicV1.Schemas["Order"] }
 
 type ListOrdersOperation = `GET ${typeof TEST_ORDERS_PATH}`
 export type ListOrdersParams = { namespace?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type ListOrdersResponses = Omit<JsonResponses<'test', ListOrdersOperation>, 200> & { 200: (PublicV1.Schemas["Order"] & { namespace: string | null })[] }
 
 type DeleteOrderOperation = `DELETE ${typeof TEST_ORDERS_ID_PATH}`

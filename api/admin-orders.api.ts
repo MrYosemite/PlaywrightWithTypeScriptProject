@@ -52,13 +52,10 @@ export type AddOrderNoteBody = JsonRequest<'v1', AddOrderNoteOperation>
 export type AddOrderNoteResponses = JsonResponses<'v1', AddOrderNoteOperation>
 
 type ListRefundsOperation = `GET ${typeof ADMIN_ORDERS_ID_REFUNDS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListRefundsResponses = Omit<JsonResponses<'v1', ListRefundsOperation>, 200> & { 200: { refundable: number; items: Refund[] } }
 
 type CreateRefundOperation = `POST ${typeof ADMIN_ORDERS_ID_REFUNDS_PATH}`
-// Request fields come from the ShopLab handler.
 export type CreateRefundBody = ({ amount: number } | { items: { lineId: string; quantity: number }[] }) & { reason?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type CreateRefundResponses = Omit<JsonResponses<'v1', CreateRefundOperation>, 200> & { 201: Refund }
 
 type HandOverPickupOperation = `POST ${typeof ADMIN_PICKUPS_ID_HANDOVER_PATH}`
@@ -67,17 +64,13 @@ export type HandOverPickupResponses = JsonResponses<'v1', HandOverPickupOperatio
 
 type StreamOrdersOperation = `GET ${typeof ADMIN_ORDERS_STREAM_PATH}`
 export type StreamOrdersParams = { once?: 0 | 1 }
-// Response verified against the ShopLab handler and its serializer.
 export type StreamOrdersResponses = Omit<JsonResponses<'v1', StreamOrdersOperation>, 200> & { 200: never }
 
 type ListFulfilmentOperation = `GET ${typeof ADMIN_FULFILMENT_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListFulfilmentResponses = Omit<JsonResponses<'v1', ListFulfilmentOperation>, 200> & { 200: Record<FulfilmentCard["column"], FulfilmentCard[]> }
 
 type MoveFulfilmentOperation = `POST ${typeof ADMIN_FULFILMENT_ID_MOVE_PATH}`
-// Request fields come from the ShopLab handler.
 export type MoveFulfilmentBody = { column: "to-pick" | "packing" | "shipped"; tracking?: string; position?: number }
-// Response verified against the ShopLab handler and its serializer.
 export type MoveFulfilmentResponses = Omit<JsonResponses<'v1', MoveFulfilmentOperation>, 200> & { 200: { id: number; status: "PAID" | "PACKED" | "SHIPPED"; column: MoveFulfilmentBody["column"]; tracking: string | null } }
 
 export class AdminOrdersApi {

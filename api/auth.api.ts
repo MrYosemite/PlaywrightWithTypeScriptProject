@@ -94,7 +94,6 @@ export type PasskeySignInBody = JsonRequest<'v1', PasskeySignInOperation>
 export type PasskeySignInResponses = JsonResponses<'v1', PasskeySignInOperation>
 
 type CheckEmailAvailabilityOperation = `GET ${typeof EMAIL_AVAILABILITY_PATH}`
-// ShopLab returns these fields, but the generated 200 schema is still unknown.
 export type CheckEmailAvailabilityResponses =
     Omit<JsonResponses<'v1', CheckEmailAvailabilityOperation>, 200> & {
         200: { email: string; available: boolean }

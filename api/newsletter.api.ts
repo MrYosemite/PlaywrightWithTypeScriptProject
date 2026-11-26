@@ -6,13 +6,11 @@ const NEWSLETTER_UNSUBSCRIBE_PATH = '/api/newsletter/unsubscribe'
 
 type ConfirmSubscriptionOperation = `GET ${typeof NEWSLETTER_CONFIRM_PATH}`
 export type ConfirmSubscriptionParams = { token: string }
-// Response verified against the ShopLab handler and its serializer.
 export type ConfirmSubscriptionResponses = Omit<JsonResponses<'v1', ConfirmSubscriptionOperation>, 200> & { 200: { subscribed: true; email: string } }
 
 type UnsubscribeOperation = `POST ${typeof NEWSLETTER_UNSUBSCRIBE_PATH}`
 export type UnsubscribeParams = { token: string }
 export type UnsubscribeBody = { token: string }
-// Response verified against the ShopLab handler and its serializer.
 export type UnsubscribeResponses = Omit<JsonResponses<'v1', UnsubscribeOperation>, 200> & { 200: { unsubscribed: true } }
 
 export class NewsletterApi {

@@ -37,15 +37,11 @@ export type SendChatMessageBody = JsonRequest<'v1', SendChatMessageOperation>
 export type SendChatMessageResponses = JsonResponses<'v1', SendChatMessageOperation>
 
 type UpdateTemplateOperation = `PUT ${typeof ADMIN_TEMPLATES_KEY_PATH}`
-// Request fields come from the ShopLab handler.
 export type UpdateTemplateBody = { subject: string; html: string }
-// Response verified against the ShopLab handler and its serializer.
 export type UpdateTemplateResponses = Omit<JsonResponses<'v1', UpdateTemplateOperation>, 200> & { 200: { key: string; subject: string; updatedAt: string; updatedBy: string } }
 
 type SendTemplateOperation = `POST ${typeof ADMIN_TEMPLATES_KEY_SEND_PATH}`
-// Request fields come from the ShopLab handler.
 export type SendTemplateBody = UpdateTemplateBody
-// Response verified against the ShopLab handler and its serializer.
 export type SendTemplateResponses = Omit<JsonResponses<'v1', SendTemplateOperation>, 200> & { 202: { to: string; messageId: number } }
 
 export class AdminSupportApi {

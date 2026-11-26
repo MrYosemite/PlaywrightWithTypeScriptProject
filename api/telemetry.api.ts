@@ -8,13 +8,10 @@ const CLIENT_ERRORS_PATH = '/api/client-errors'
 type AnalyticsEventInput = { name: string; props?: Record<string, unknown> }
 
 type ListExperimentsOperation = `GET ${typeof EXPERIMENTS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ListExperimentsResponses = Omit<JsonResponses<'v1', ListExperimentsOperation>, 200> & { 200: { key: string; variant: string; bucket: number; pinned: boolean }[] }
 
 type RecordEventOperation = `POST ${typeof EVENTS_PATH}`
-// Request fields come from the ShopLab handler.
 export type RecordEventBody = AnalyticsEventInput | { events: AnalyticsEventInput[] }
-// Response verified against the ShopLab handler and its serializer.
 export type RecordEventResponses = Omit<JsonResponses<'v1', RecordEventOperation>, 200> & { 202: { accepted: number; ids: number[] } }
 
 type ReportClientErrorOperation = `POST ${typeof CLIENT_ERRORS_PATH}`

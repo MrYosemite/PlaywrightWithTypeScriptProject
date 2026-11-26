@@ -1,5 +1,6 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
 import type { JsonRequest, JsonResponses, QueryParams } from './generated/api-types'
+import type { PublicV1 } from './generated/shoplab-api-types'
 
 const SHIPPING_METHODS_PATH = '/api/shipping-methods'
 const CHECKOUT_PATH = '/api/checkout'
@@ -67,7 +68,6 @@ export type CompleteCheckoutBody = JsonRequest<'v1', CompleteCheckoutOperation>
 export type CompleteCheckoutResponses = JsonResponses<'v1', CompleteCheckoutOperation>
 
 type ReceivePaymentWebhookOperation = `POST ${typeof PAYMENTS_WEBHOOK_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ReceivePaymentWebhookResponses = Omit<JsonResponses<'v1', ReceivePaymentWebhookOperation>, 200> & { 200: { received: true; eventId: string } & (SettledPayment | { refundId: string; status: string }) }
 
 type SetPickupOperation = `PUT ${typeof CHECKOUT_PICKUP_PATH}`
@@ -76,7 +76,6 @@ export type SetPickupResponses = JsonResponses<'v1', SetPickupOperation>
 
 type ListDeliverySlotsOperation = `GET ${typeof CHECKOUT_DELIVERY_SLOTS_PATH}`
 export type ListDeliverySlotsParams = { date?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type ListDeliverySlotsResponses = Omit<JsonResponses<'v1', ListDeliverySlotsOperation>, 200> & { 200: { date: string; min: string; max: string; cutoff: string; slots: { slot: string; label: string; available: boolean }[] } }
 
 type SetDeliveryOperation = `PUT ${typeof CHECKOUT_DELIVERY_PATH}`
@@ -84,14 +83,18 @@ export type SetDeliveryBody = JsonRequest<'v1', SetDeliveryOperation>
 export type SetDeliveryResponses = JsonResponses<'v1', SetDeliveryOperation>
 
 type AuthorisePaymentOperation = `POST ${typeof PAYMENTS_AUTHORISE_PATH}`
-// Request fields come from the ShopLab handler.
 export type AuthorisePaymentBody = { paymentMethod: "pay_later" } | { savedCardId: string; cvc: string } | { paymentToken: string }
-// Response verified against the ShopLab handler and its serializer.
-export type AuthorisePaymentResponses = Omit<JsonResponses<'v1', AuthorisePaymentOperation>, 200> & { 200: AuthorisedPayment; 202: { status: "requires_action"; intentId: string; challengeUrl: string } }
+export type AuthorisePaymentResponses = Omit<JsonResponses<'v1', AuthorisePaymentOperation>, 200> & {
+    200: AuthorisedPayment
+    202: { status: 'requires_action'; intentId: string; challengeUrl: string }
+    402: PublicV1.Schemas['Error']
+}
 
 type GetCurrentPaymentOperation = `GET ${typeof PAYMENTS_CURRENT_PATH}`
-// Response verified against the ShopLab handler and its serializer.
-export type GetCurrentPaymentResponses = Omit<JsonResponses<'v1', GetCurrentPaymentOperation>, 200> & { 200: AuthorisedPayment }
+export type GetCurrentPaymentResponses = Omit<JsonResponses<'v1', GetCurrentPaymentOperation>, 200> & {
+    200: AuthorisedPayment
+    404: PublicV1.Schemas['Error']
+}
 
 export class CheckoutApi {
     constructor(private readonly request: APIRequestContext) {}

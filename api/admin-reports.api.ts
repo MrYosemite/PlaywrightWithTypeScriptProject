@@ -27,36 +27,29 @@ export type ListAuditEntriesParams = QueryParams<'v1', ListAuditEntriesOperation
 export type ListAuditEntriesResponses = JsonResponses<'v1', ListAuditEntriesOperation>
 
 type GetFlagsOperation = `GET ${typeof ADMIN_FLAGS_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetFlagsResponses = Omit<JsonResponses<'v1', GetFlagsOperation>, 200> & { 200: { flags: FlagCatalogueEntry[]; experiments: Experiment[] } }
 
 type ExportSalesJsonOperation = `GET ${typeof ADMIN_REPORTS_SALES_JSON_PATH}`
 export type ExportSalesJsonParams = GetSalesReportParams
-// Response verified against the ShopLab handler and its serializer.
 export type ExportSalesJsonResponses = Omit<JsonResponses<'v1', ExportSalesJsonOperation>, 200> & { 200: GetSalesReportResponses[200] }
 
 type ExportSalesPngOperation = `GET ${typeof ADMIN_REPORTS_SALES_PNG_PATH}`
 export type ExportSalesPngParams = GetSalesReportParams
-// Response verified against the ShopLab handler and its serializer.
 export type ExportSalesPngResponses = Omit<JsonResponses<'v1', ExportSalesPngOperation>, 200> & { 200: never }
 
 type ExportSalesPdfOperation = `GET ${typeof ADMIN_REPORTS_SALES_PDF_PATH}`
 export type ExportSalesPdfParams = GetSalesReportParams
-// Response verified against the ShopLab handler and its serializer.
 export type ExportSalesPdfResponses = Omit<JsonResponses<'v1', ExportSalesPdfOperation>, 200> & { 200: never }
 
 type ExportSalesXlsxOperation = `GET ${typeof ADMIN_REPORTS_SALES_XLSX_PATH}`
 export type ExportSalesXlsxParams = GetSalesReportParams
-// Response verified against the ShopLab handler and its serializer.
 export type ExportSalesXlsxResponses = Omit<JsonResponses<'v1', ExportSalesXlsxOperation>, 200> & { 200: never }
 
 type ExportMonthlySalesCsvOperation = `GET ${typeof ADMIN_REPORTS_UMSAETZE_MONTH_CSV_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type ExportMonthlySalesCsvResponses = Omit<JsonResponses<'v1', ExportMonthlySalesCsvOperation>, 200> & { 200: never }
 
 type StreamLogsOperation = `GET ${typeof ADMIN_LOGS_STREAM_PATH}`
 export type StreamLogsParams = { once?: 0 | 1 }
-// Response verified against the ShopLab handler and its serializer.
 export type StreamLogsResponses = Omit<JsonResponses<'v1', StreamLogsOperation>, 200> & { 200: never }
 
 export class AdminReportsApi {

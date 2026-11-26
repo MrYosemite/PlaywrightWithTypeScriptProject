@@ -50,7 +50,6 @@ export type GetMailboxEmailHtmlResponses = JsonResponses<'test', GetMailboxEmail
 
 type ListSmsOperation = `GET ${typeof TEST_SMS_PATH}`
 export type ListSmsParams = { to?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type ListSmsResponses = Omit<JsonResponses<'test', ListSmsOperation>, 200> & { 200: SmsMessage[] }
 
 type ClearSmsOperation = `DELETE ${typeof TEST_SMS_PATH}`
@@ -58,7 +57,6 @@ export type ClearSmsResponses = JsonResponses<'test', ClearSmsOperation>
 
 type GetLatestSmsOperation = `GET ${typeof TEST_SMS_LATEST_PATH}`
 export type GetLatestSmsParams = QueryParams<'test', GetLatestSmsOperation> & { type?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type GetLatestSmsResponses = Omit<JsonResponses<'test', GetLatestSmsOperation>, 200> & { 200: SmsMessage }
 
 export class TestMailboxApi {

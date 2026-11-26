@@ -16,18 +16,14 @@ type GraphqlResult = {
 }
 
 type ExecuteOperationOperation = `POST ${typeof GRAPHQL_PATH}`
-// Request fields come from the ShopLab handler.
 export type ExecuteOperationBody = { query?: string; variables?: Record<string, unknown>; operationName?: string; extensions?: Record<string, unknown> }
-// Response verified against the ShopLab handler and its serializer.
 export type ExecuteOperationResponses = Omit<JsonResponses<'v1', ExecuteOperationOperation>, 200 | 400> & { 200: GraphqlResult; 400: GraphqlResult }
 
 type ExecuteQueryOperation = `GET ${typeof GRAPHQL_PATH}`
 export type ExecuteQueryParams = { query?: string; variables?: string; operationName?: string; extensions?: string }
-// Response verified against the ShopLab handler and its serializer.
 export type ExecuteQueryResponses = Omit<JsonResponses<'v1', ExecuteQueryOperation>, 200 | 400 | 405> & { 200: GraphqlResult; 400: GraphqlResult; 405: GraphqlResult }
 
 type GetSchemaOperation = `GET ${typeof GRAPHQL_SCHEMA_GRAPHQL_PATH}`
-// Response verified against the ShopLab handler and its serializer.
 export type GetSchemaResponses = Omit<JsonResponses<'v1', GetSchemaOperation>, 200> & { 200: never }
 
 export class GraphqlApi {
