@@ -2,7 +2,7 @@ import { test as base, expect } from '@playwright/test'
 import { CartPage } from '../pages/cart.page'
 import { ProductPage } from '../pages/product.page'
 import { MainPage } from '../pages/main.page'
-import { AddCartItemResponse, CartApi } from '../api/cart.api'
+import { CartApi, type AddItemResponses } from '../api/cart.api'
 import { WIRELESS_MOUSE } from '../test-data/products'
 
 export const test = base.extend<{
@@ -27,7 +27,7 @@ export const test = base.extend<{
         const cartApi = new CartApi(page.request)
         const response = await cartApi.addItem({ productId: WIRELESS_MOUSE.id, quantity: 1 })
         expect(response.status()).toBe(201)
-        const responseBody: AddCartItemResponse = await response.json()
+        const responseBody: AddItemResponses[201] = await response.json()
         expect(responseBody.count).toBe(1)
         expect(responseBody.items).toMatchObject([
             { productId: WIRELESS_MOUSE.id, name: WIRELESS_MOUSE.name, quantity: 1 },
