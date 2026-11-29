@@ -1,0 +1,125 @@
+export const CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS = {
+    name: 'Alex Morgan',
+    email: 'alex@example.com',
+    password: 'Passw0rd!',
+    notes: 'customer (two addresses, no orders)'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_1 = {
+    name: 'Alex Morgan',
+    email: 'alex+w1@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_2 = {
+    name: 'Alex Morgan',
+    email: 'alex+w2@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_3 = {
+    name: 'Alex Morgan',
+    email: 'alex+w3@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_4 = {
+    name: 'Alex Morgan',
+    email: 'alex+w4@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_5 = {
+    name: 'Alex Morgan',
+    email: 'alex+w5@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_6 = {
+    name: 'Alex Morgan',
+    email: 'alex+w6@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_7 = {
+    name: 'Alex Morgan',
+    email: 'alex+w7@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_8 = {
+    name: 'Alex Morgan',
+    email: 'alex+w8@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const CUSTOMER_FOR_PARALLEL_RUNS_9 = {
+    name: 'Alex Morgan',
+    email: 'alex+w9@example.com',
+    password: 'Passw0rd!',
+    notes: 'customers for parallel runs'
+} as const
+
+export const ADMIN_CASEY_BROOKS = {
+    name: 'Casey Brooks',
+    email: 'casey@example.com',
+    password: 'Adm1n!Pass',
+    notes: 'administrator'
+} as const
+
+export const CATALOGUE_MANAGER = {
+    name: 'Casey Brooks',
+    email: 'casey.catalogue@example.com',
+    password: 'Adm1n!Pass',
+    notes: 'catalogue manager'
+} as const
+
+export const CUSTOMER_WITH_ORDERS_IN_EVERY_STATUS = {
+    name: 'Chris Walker',
+    email: 'chris@example.com',
+    password: 'Passw0rd!',
+    notes: 'customer with 12 orders in every status (order 510 can be returned)'
+} as const
+
+export const ADMIN_JORDAN_LEE = {
+    name: 'Jordan Lee',
+    email: 'jordan@example.com',
+    password: 'Adm1n!Pass',
+    notes: 'administrator'
+} as const
+
+export const CUSTOMER_WITH_ORDER_PLACED_TODAY = {
+    name: 'Robin Park',
+    email: 'robin@example.com',
+    password: 'Passw0rd!',
+    notes: 'customer with an order placed today'
+} as const
+
+export const SUPPORT_STAFF = {
+    name: 'Robin Park',
+    email: 'robin.support@example.com',
+    password: 'Adm1n!Pass',
+    notes: 'support staff'
+} as const
+
+export const CUSTOMER_WITH_UK_ADDRESS = {
+    name: 'Sam Taylor',
+    email: 'sam@example.com',
+    password: 'Passw0rd!',
+    notes: 'customer'
+} as const
+
+export const FINANCE_STAFF = {
+    name: 'Sam Taylor',
+    email: 'sam.finance@example.com',
+    password: 'Adm1n!Pass',
+    notes: 'finance staff'
+} as const
