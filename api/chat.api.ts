@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses, QueryParams } from './generated/api-types'
+import type { JsonRequest, JsonResponses, QueryParams } from './api-types'
 
 const CHAT_MESSAGES_PATH = '/api/chat/messages'
 const CHAT_STREAM_PATH = '/api/chat/stream'

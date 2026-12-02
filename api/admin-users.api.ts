@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses, QueryParams } from './generated/api-types'
+import type { JsonRequest, JsonResponses, QueryParams } from './api-types'
 
 const ADMIN_USERS_PATH = '/api/admin/users'
 const ADMIN_USERS_EXPORT_CSV_PATH = '/api/admin/users/export.csv'

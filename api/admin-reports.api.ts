@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonResponses, QueryParams } from './generated/api-types'
+import type { JsonResponses, QueryParams } from './api-types'
 import type { FlagCatalogueEntry } from './test-controls.api'
 import type { Experiment } from './test-observability.api'
 

@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonResponses } from './generated/api-types'
+import type { JsonResponses } from './api-types'
 import type { UploadFile } from './upload-file'
 
 const ADMIN_WEBHOOKS_PATH = '/api/admin/webhooks'

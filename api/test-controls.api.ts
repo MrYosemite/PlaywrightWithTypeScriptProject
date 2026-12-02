@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses } from './generated/api-types'
+import type { JsonRequest, JsonResponses } from './api-types'
 
 const TEST_LATENCY_PATH = '/test/latency'
 const TEST_LATENCY_ID_PATH = '/test/latency/{id}'

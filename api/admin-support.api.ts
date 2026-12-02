@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses, QueryParams } from './generated/api-types'
+import type { JsonRequest, JsonResponses, QueryParams } from './api-types'
 
 const ADMIN_SUPPORT_TICKETS_PATH = '/api/admin/support/tickets'
 const ADMIN_SUPPORT_TICKETS_NUMBER_PATH = '/api/admin/support/tickets/{number}'

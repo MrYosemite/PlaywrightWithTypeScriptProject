@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonResponses } from './generated/api-types'
+import type { JsonResponses } from './api-types'
 
 const TEST_DATA_EXPORT_NDJSON_PATH = '/test/data/export.ndjson'
 const TEST_DATA_EXPORT_SQLITE_PATH = '/test/data/export.sqlite'

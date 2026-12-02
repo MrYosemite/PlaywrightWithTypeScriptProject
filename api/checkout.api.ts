@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses, QueryParams } from './generated/api-types'
+import type { JsonRequest, JsonResponses, QueryParams } from './api-types'
 import type { PublicV1 } from './generated/shoplab-api-types'
 
 const SHIPPING_METHODS_PATH = '/api/shipping-methods'

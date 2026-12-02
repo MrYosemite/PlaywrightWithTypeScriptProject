@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses } from './generated/api-types'
+import type { JsonRequest, JsonResponses } from './api-types'
 
 const GIFT_CARDS_BALANCE_PATH = '/api/gift-cards/balance'
 const GIFT_CARDS_PURCHASES_PATH = '/api/gift-cards/purchases'

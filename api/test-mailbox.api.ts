@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonResponses, QueryParams } from './generated/api-types'
+import type { JsonResponses, QueryParams } from './api-types'
 
 const TEST_EMAILS_PATH = '/test/emails'
 const TEST_EMAILS_LATEST_PATH = '/test/emails/latest'
