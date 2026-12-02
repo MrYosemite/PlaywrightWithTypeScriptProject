@@ -1,18 +1,70 @@
-import { Page } from '@playwright/test'
+import type { Locator } from '@playwright/test'
+import { MainPage } from './main.page'
 
-export class ProductPage {
-    private readonly page: Page
+export class ProductPage extends MainPage {
 
-    constructor(page: Page) {
-        this.page = page
-    }
-
-    async open(slug: string): Promise<void>{
+    async open(slug: string): Promise<void> {
         await this.page.goto(`/shop/products/${slug}`)
     }
 
     async addToCart(): Promise<void> {
         const addToCartButton = this.page.locator('#add-to-cart')
         await addToCartButton.click()
+    }
+
+    quantityInput(): Locator {
+        return this.page.getByTestId('quantity')
+    }
+
+    quantityError(): Locator {
+        return this.page.getByTestId('quantity-error')
+    }
+
+    optionsError(): Locator {
+        return this.page.getByTestId('options-error')
+    }
+
+    addToCartError(): Locator {
+        return this.page.getByTestId('add-error')
+    }
+
+    stockStatus(): Locator {
+        return this.page.getByTestId('stock-status')
+    }
+
+    restockNotificationStatus(): Locator {
+        return this.page.getByTestId('notify-status')
+    }
+
+    recommendationsEmptyMessage(): Locator {
+        return this.page.getByTestId('recommendations-empty')
+    }
+
+    recommendationsError(): Locator {
+        return this.page.getByTestId('recommendations-error')
+    }
+
+    noReviewsMessage(): Locator {
+        return this.page.getByTestId('no-reviews')
+    }
+
+    reviewRatingError(): Locator {
+        return this.page.getByTestId('review-rating-error')
+    }
+
+    reviewTitleError(): Locator {
+        return this.page.getByTestId('review-title-error')
+    }
+
+    reviewBodyError(): Locator {
+        return this.page.getByTestId('review-body-error')
+    }
+
+    reviewPhotosError(): Locator {
+        return this.page.getByTestId('review-photos-error')
+    }
+
+    reviewStatus(): Locator {
+        return this.page.getByTestId('review-status')
     }
 }

@@ -1,33 +1,41 @@
 import { Page, Locator } from "@playwright/test";
+import { MainPage } from "./main.page";
 
-export class ProductsPage {
-    private readonly page: Page
-
-    constructor(page: Page) {
-        this.page = page
-    }
+export class ProductsPage extends MainPage {
 
     async open(): Promise<void> {
         await this.page.goto('/shop/products')
     }
 
-    getItems(): Locator {
+    productGrid(): Locator {
         return this.page.locator('#product-grid')
     }
 
+    productCards(): Locator {
+        return this.productGrid().getByTestId('product-card')
+    }
+
     getItem(productName: string): Locator {
-        const row = this.page.getByTestId('product-card').filter({
+        const row = this.productCards().filter({
             has: this.page.getByRole('link', { name: productName, exact: true }),
         })
         return row
     }
 
-    sortForm(): Locator {
-        return this.page.locator('#sort-form')
+    sortSelect(): Locator {
+        return this.page.getByLabel('Sort by', { exact: true })
     }
-    
+
+    async sortBy(value: string): Promise<void> {
+        await this.sortSelect().selectOption({ value })
+    }
+
+    sortOption(value: string): Locator {
+        return this.sortSelect().locator(`option[value="${value}"]`)
+    }
+
     inStockSwitch(): Locator {
-        return this.page.locator('#facet-id-stock-switch')
+        return this.page.locator('#facet-in-stock-switch')
     }
 
     gridViewButton(): Locator {
@@ -39,29 +47,27 @@ export class ProductsPage {
     }
 
     filterCategoryCheckbox(category: string): Locator {
-        const checkbox = this.page.getByTestId('product-card').filter({
-            has: this.page.getByRole('checkbox', { name: category, exact: true }),
-        })
-        return checkbox
+        return this.page.getByTestId('facet-category')
+            .getByRole('checkbox', { name: category, exact: true })
     }
 
     filterColourButton(colour: string): Locator {
-        const button = this.page.getByTestId('colour-swatch').filter({
-            has: this.page.getByRole('radio', { name: colour, exact: true }),
-        })
+        const button = this.page.getByTestId('colour-swatches')
+            .getByRole('radio', { name: colour, exact: true })
+
         return button
     }
 
-    filterPriceRangeSlider(): Locator {
+    filterPriceRangeOutput(): Locator {
         return this.page.locator('#price-range-output')
     }
 
     filterColourCheckbox(colour: string): Locator {
-        const checkbox = this.page.getByTestId('/facet-colour/').filter({
-            has: this.page.getByRole('checkbox', { name: colour, exact: true }),
-        })
+        const checkbox = this.page.getByTestId('facet-colour')
+            .getByRole('checkbox', { name: colour, exact: true })
         return checkbox
     }
+
     filterMinPriceInput(): Locator {
         return this.page.locator('#filter-min-price')
     }
@@ -89,19 +95,47 @@ export class ProductsPage {
     clearAllFiltersButton(): Locator {
         return this.page.locator('#clear-filters')
     }
-    
-    previousPageButton(): Locator {
-        return this.page.locator('#page-prev')
-    }
-    nextPageButton(): Locator {
-        return this.page.locator('#page-next')
-        
-    }
-    getPageButton(page: number): Locator {
-        return this.page.getByLabel(`Page ${page}`)
+
+    previousPageControl(): Locator {
+        return this.page.getByTestId('page-prev')
     }
 
-    itemsPerPageSelector(): Locator {
-        return this.page.locator('#per-page')
+    nextPageControl(): Locator {
+        return this.page.getByTestId('page-next')
+    }
+
+    pageLink(pageNumber: number): Locator {
+        return this.page.getByRole('link', {
+            name: `Page ${pageNumber}`,
+            exact: true,
+        })
+    }
+
+    currentPageIndicator(): Locator {
+        return this.page.locator('[data-testid="page-link"][aria-current="page"]')
+    }
+
+    filterError(): Locator {
+        return this.page.getByTestId('filter-error')
+    }
+
+    maxPriceError(): Locator {
+        return this.page.getByTestId('filter-max-price-error')
+    }
+
+    noResultsMessage(): Locator {
+        return this.page.getByTestId('no-results')
+    }
+
+    resultsCount(): Locator {
+        return this.page.getByTestId('results-count')
+    }
+
+    infiniteScrollError(): Locator {
+        return this.page.getByTestId('infinite-error')
+    }
+
+    loadMoreError(): Locator {
+        return this.page.getByTestId('load-error')
     }
 }
