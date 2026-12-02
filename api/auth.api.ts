@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { FormRequest, JsonRequest, JsonResponses } from './generated/api-types'
+import type { FormRequest, JsonRequest, JsonResponses } from './api-types'
 
 const REGISTER_PATH = '/api/auth/register'
 const LOGIN_PATH = '/api/auth/login'

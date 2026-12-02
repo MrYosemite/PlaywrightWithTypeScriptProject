@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonResponses } from './generated/api-types'
+import type { JsonResponses } from './api-types'
 
 const OAUTH_TOKEN_PATH = '/api/oauth/token'
 

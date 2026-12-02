@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses } from './generated/api-types'
+import type { JsonRequest, JsonResponses } from './api-types'
 
 const CHALLENGE_PATH = '/api/challenge'
 const CHALLENGE_VERIFY_PATH = '/api/challenge/verify'

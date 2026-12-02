@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses } from './generated/api-types'
+import type { JsonRequest, JsonResponses } from './api-types'
 import type { PublicV1 } from './generated/shoplab-api-types'
 import type { AddItemBody, GetItemsResponses } from './cart.api'
 

@@ -1,4 +1,4 @@
-import type { PublicV1, PublicV2, TestSupport } from './shoplab-api-types'
+import type { PublicV1, PublicV2, TestSupport } from './generated/shoplab-api-types'
 
 type Operations = {
     v1: PublicV1.Operations

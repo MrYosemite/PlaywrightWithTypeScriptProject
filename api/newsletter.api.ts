@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonResponses } from './generated/api-types'
+import type { JsonResponses } from './api-types'
 
 const NEWSLETTER_CONFIRM_PATH = '/api/newsletter/confirm'
 const NEWSLETTER_UNSUBSCRIBE_PATH = '/api/newsletter/unsubscribe'

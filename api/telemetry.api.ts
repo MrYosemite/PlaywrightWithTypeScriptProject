@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses } from './generated/api-types'
+import type { JsonRequest, JsonResponses } from './api-types'
 
 const EXPERIMENTS_PATH = '/api/experiments'
 const EVENTS_PATH = '/api/events'

@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonResponses } from './generated/api-types'
+import type { JsonResponses } from './api-types'
 import type { SettledPayment } from './checkout.api'
 
 const TEST_WEBHOOK_SINK_NAME_PATH = '/test/webhook-sink/{name}'

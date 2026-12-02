@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
-import type { JsonRequest, JsonResponses } from './generated/api-types'
+import type { JsonRequest, JsonResponses } from './api-types'
 
 const CART_PATH = '/api/cart'
 const CART_ITEMS_PATH = '/api/cart/items'

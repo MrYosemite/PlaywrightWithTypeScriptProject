@@ -1,15 +1,15 @@
-import { test, expect } from '../fixtures/shoplab.fixture'
-import { ProductPage } from '../pages/product.page'
-import { CartPage } from '../pages/cart.page'
-import { CartItem } from '../items/cart.item'
-import { WIRELESS_MOUSE } from '../test-data/products'
+import { test, expect } from '../../fixtures/ui.fixture'
+import { ProductPage } from '../../pages/product.page'
+import { CartPage } from '../../pages/cart.page'
+import { CartItem } from '../../components/cart.item'
+import { WIRELESS_MOUSE } from '../../test-data/products'
 
 test('cart should be updated when adding a product', async ({ mainPage, productPage, cartPage }) => {
 
     await productPage.open(WIRELESS_MOUSE.slug)
     await productPage.addToCart()
 
-    const cartCount = mainPage.getCartCount()
+    const cartCount = mainPage.cartCount()
     await expect(cartCount).toHaveText('1')
 
     await cartPage.open()
@@ -25,7 +25,7 @@ test('should be able to increase and decrease ammount of item in cart', async ({
     await productPage.open(WIRELESS_MOUSE.slug)
     await productPage.addToCart()
 
-    const cartCount = mainPage.getCartCount()
+    const cartCount = mainPage.cartCount()
     await expect(cartCount).toHaveText('1')
 
     await cartPage.open()
@@ -56,7 +56,7 @@ test('shopper can change cart quantity but cannot decrease below one', async ({ 
     await item.decreaseAmount()
     await expect(quantity).toHaveValue('1')
 
-    await expect(item.getDecreaseButton()).toBeDisabled()
+    await expect(item.decreaseButton()).toBeDisabled()
 })
 
 test('increased cart quantity survives a reload', async ({ page, cartPageWithMouse }) => {
@@ -87,7 +87,7 @@ test('increased cart quantity survives a reload', async ({ page, cartPageWithMou
 
 test('quantity after a rejected save', async ({ page, mainPage, cartPageWithMouse }) => {
 
-    const cartCount = mainPage.getCartCount()
+    const cartCount = mainPage.cartCount()
 
     const item: CartItem = cartPageWithMouse.getItem(WIRELESS_MOUSE.name)
     const quantity = item.getQuantityInput()
@@ -107,7 +107,7 @@ test('quantity after a rejected save', async ({ page, mainPage, cartPageWithMous
     })
 
     await item.increaseAmount()
-    await expect(item.getQuantityError()).toBeVisible()
+    await expect(item.quantityError()).toBeVisible()
     await expect(quantity).toHaveValue('1')
     await expect(cartCount).toHaveText('1')
 
