@@ -9,4 +9,4 @@ export const GIFT_CARD_DESIGN = {
     black: '#1e293b',
     orange: '#d97706',
     random: randomDesign
-}
+} as const
