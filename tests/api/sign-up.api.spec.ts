@@ -5,9 +5,10 @@ import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../../test-data/accounts
 
 
 test.describe('Successful sign up', { tag: '@smoke' }, () => {
-    test('new shopper can register with valid details', async ({ authApi, createdUserIds }) => {
-        const requestBody = validSignUpBody()
 
+    test('new shopper can sign up with valid details', async ({ authApi, createdUserIds }) => {
+
+        const requestBody = validSignUpBody()
         const response = await authApi.signUp(requestBody)
         expect(response.status(), await response.text()).toBe(201)
         const signUpResponseBody: SignUpResponses[201] = await response.json()
@@ -22,7 +23,8 @@ test.describe('Successful sign up', { tag: '@smoke' }, () => {
         expect(typeof user.id).toBe('number')
     })
 
-    test('new shopper can register with NorthWind account', async ({ authApi, northWindIdApi, createdUserIds }) => {
+    test('new shopper can sign up with a NorthWind account', async ({ authApi, northWindIdApi, createdUserIds }) => {
+
         const params = northWindAuthorizeParams()
         const signInResponse = await northWindIdApi.signIn({
             ...params,
@@ -30,19 +32,20 @@ test.describe('Successful sign up', { tag: '@smoke' }, () => {
             password: NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.password
         })
         expect(signInResponse.status(), await signInResponse.text()).toBe(303)
+
         const consentResponse = await northWindIdApi.answerConsent({ ...params, decision: 'allow' })
         expect(consentResponse.status(), await consentResponse.text()).toBe(303)
-
         const location = consentResponse.headers()['location']
         const code = new URL(location).searchParams.get('code')
         if (!code) {
             throw new Error(`NorthWind returned no code: ${location}`)
         }
+
         const continueWithNorthWindIdResponse = await authApi.continueWithNorthWindId({ code, state: params.state })
         expect(continueWithNorthWindIdResponse.status(), await continueWithNorthWindIdResponse.text()).toBe(200)
+
         const continueWithNorthWindResponseBody: ContinueWithNorthWindResponses[200] = await continueWithNorthWindIdResponse.json()
         createdUserIds.push(continueWithNorthWindResponseBody.user.id)
-
         expect(typeof continueWithNorthWindResponseBody.user.id).toBe('number')
         expect(continueWithNorthWindResponseBody.user.name).toBe(NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.firstName)
         expect(continueWithNorthWindResponseBody.user.email).toBe(NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.email)
@@ -52,7 +55,39 @@ test.describe('Successful sign up', { tag: '@smoke' }, () => {
 })
 
 test.describe('Unsuccessful sign up', () => {
-    test('', async () => {
+    test('shopper cannot sign up with an email that is already registered', async ({ authApi, createdUserIds }) => {
 
+        const requestBody = validSignUpBody()
+        const firstSignUpResponse = await authApi.signUp(requestBody)
+        expect(firstSignUpResponse.status(), await firstSignUpResponse.text()).toBe(201)
+        const firstSignUpResponseBody: SignUpResponses[201] = await firstSignUpResponse.json()
+
+        const user = firstSignUpResponseBody.user
+        createdUserIds.push(user.id)
+
+        const secondSignUpResponse = await authApi.signUp(requestBody)
+        expect(secondSignUpResponse.status(), await secondSignUpResponse.text()).toBe(409)
+        const secondSignUpResponseBody: SignUpResponses[409] = await secondSignUpResponse.json()
+        expect(secondSignUpResponseBody.error).toBe('An account with this email already exists.')
+        expect(secondSignUpResponseBody.code).toBe('email_taken')
+        expect(secondSignUpResponseBody.fields?.email).toBe('An account with this email already exists.')
+    })
+
+    test('shopper cannot sign up with an email that is already registered in different letter case', async ({ authApi, createdUserIds }) => {
+
+        const requestBody = validSignUpBody()
+        const firstSignUpResponse = await authApi.signUp(requestBody)
+        expect(firstSignUpResponse.status(), await firstSignUpResponse.text()).toBe(201)
+        const firstSignUpResponseBody: SignUpResponses[201] = await firstSignUpResponse.json()
+
+        const user = firstSignUpResponseBody.user
+        createdUserIds.push(user.id)
+
+        const secondSignUpResponse = await authApi.signUp({ ...requestBody, email: requestBody.email.toUpperCase() })
+        expect(secondSignUpResponse.status(), await secondSignUpResponse.text()).toBe(409)
+        const secondSignUpResponseBody: SignUpResponses[409] = await secondSignUpResponse.json()
+        expect(secondSignUpResponseBody.error).toBe('An account with this email already exists.')
+        expect(secondSignUpResponseBody.code).toBe('email_taken')
+        expect(secondSignUpResponseBody.fields?.email).toBe('An account with this email already exists.')
     })
 })
