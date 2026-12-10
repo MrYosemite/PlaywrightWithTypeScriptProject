@@ -2,12 +2,12 @@ import type { ContinueWithNorthWindResponses, SignUpResponses } from '../../api/
 import { northWindAuthorizeParams, validSignUpBody } from '../../factories/sign-up.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../../test-data/accounts'
-import { INVALID_PASSWORDS } from '../../test-data/password-rules'
+import { INVALID_PASSWORDS, VALID_PASSWORDS } from '../../test-data/password-rules'
 
 
-test.describe('Successful sign up', { tag: '@smoke' }, () => {
+test.describe('Successful sign up', () => {
 
-    test('new shopper can sign up with valid details', async ({ authApi, createdUserIds }) => {
+    test('new shopper can sign up with valid details', { tag: '@smoke' }, async ({ authApi, createdUserIds }) => {
 
         const requestBody = validSignUpBody()
         const response = await authApi.signUp(requestBody)
@@ -24,7 +24,7 @@ test.describe('Successful sign up', { tag: '@smoke' }, () => {
         expect(typeof user.id).toBe('number')
     })
 
-    test('new shopper can sign up with a NorthWind account', async ({ authApi, northWindIdApi, createdUserIds }) => {
+    test('new shopper can sign up with a NorthWind account', { tag: '@smoke' }, async ({ authApi, northWindIdApi, createdUserIds }) => {
 
         const params = northWindAuthorizeParams()
         const signInResponse = await northWindIdApi.signIn({
@@ -53,6 +53,19 @@ test.describe('Successful sign up', { tag: '@smoke' }, () => {
         expect(continueWithNorthWindResponseBody.created).toBe(true)
         expect(continueWithNorthWindResponseBody.provider).toBe('northwind')
     })
+
+    for (const passwordCase of VALID_PASSWORDS) {
+        test(`new shopper can sign up with a password that ${passwordCase.reason}`, async ({ authApi, createdUserIds }) => {
+
+            const requestBody = validSignUpBody({ password: passwordCase.password, confirmPassword: passwordCase.password })
+            const signUpResponse = await authApi.signUp(requestBody)
+
+            expect(signUpResponse.status(), await signUpResponse.text()).toBe(201)
+            const signUpResponseBody: SignUpResponses[201] = await signUpResponse.json()
+            const user = signUpResponseBody.user
+            createdUserIds.push(user.id)
+        })
+    }
 })
 
 test.describe('Unsuccessful sign up', () => {
