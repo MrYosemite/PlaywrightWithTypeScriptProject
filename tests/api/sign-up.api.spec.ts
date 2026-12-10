@@ -1,6 +1,6 @@
 import type { ContinueWithNorthWindResponses, SignUpResponses } from '../../api/auth.api'
-import { test, expect } from '../../fixtures/api.fixture'
 import { northWindAuthorizeParams, validSignUpBody } from '../../factories/sign-up.factory'
+import { expect, test } from '../../fixtures/api.fixture'
 import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../../test-data/accounts'
 
 
@@ -89,5 +89,75 @@ test.describe('Unsuccessful sign up', () => {
         expect(secondSignUpResponseBody.error).toBe('An account with this email already exists.')
         expect(secondSignUpResponseBody.code).toBe('email_taken')
         expect(secondSignUpResponseBody.fields?.email).toBe('An account with this email already exists.')
+    })
+
+    test('shopper cannot sign up with a password that does not contain a symbol', async ({ authApi }) => {
+
+        const invalidPassword = 'Passw0rd'
+        const requestBody = validSignUpBody({ password: invalidPassword, confirmPassword: invalidPassword })
+        const signUpResponse = await authApi.signUp(requestBody)
+
+        expect(signUpResponse.status(), await signUpResponse.text()).toBe(422)
+        const signUpResponseBody: SignUpResponses[422] = await signUpResponse.json()
+        expect(signUpResponseBody.error).toBe('Password must contain a symbol.')
+        expect(signUpResponseBody.code).toBe('validation_failed')
+        expect(signUpResponseBody.fields?.password).toBe('Password must contain a symbol.')
+        expect(signUpResponseBody.rules).toContain('symbol')
+    })
+
+    test('shopper cannot sign up with a password that does not contain a digit', async ({ authApi }) => {
+
+        const invalidPassword = 'Passw!rd'
+        const requestBody = validSignUpBody({ password: invalidPassword, confirmPassword: invalidPassword })
+        const signUpResponse = await authApi.signUp(requestBody)
+
+        expect(signUpResponse.status(), await signUpResponse.text()).toBe(422)
+        const signUpResponseBody: SignUpResponses[422] = await signUpResponse.json()
+        expect(signUpResponseBody.error).toBe('Password must contain a digit.')
+        expect(signUpResponseBody.code).toBe('validation_failed')
+        expect(signUpResponseBody.fields?.password).toBe('Password must contain a digit.')
+        expect(signUpResponseBody.rules).toContain('digit')
+    })
+
+    test('shopper cannot sign up with a password that does not contain an uppercase letter', async ({ authApi }) => {
+
+        const invalidPassword = 'passw!rd3'
+        const requestBody = validSignUpBody({ password: invalidPassword, confirmPassword: invalidPassword })
+        const signUpResponse = await authApi.signUp(requestBody)
+
+        expect(signUpResponse.status(), await signUpResponse.text()).toBe(422)
+        const signUpResponseBody: SignUpResponses[422] = await signUpResponse.json()
+        expect(signUpResponseBody.error).toBe('Password must contain an uppercase letter.')
+        expect(signUpResponseBody.code).toBe('validation_failed')
+        expect(signUpResponseBody.fields?.password).toBe('Password must contain an uppercase letter.')
+        expect(signUpResponseBody.rules).toContain('upper')
+    })
+
+    test('shopper cannot sign up with a common password', async ({ authApi }) => {
+
+        const commonPassword = 'Password123!'
+        const requestBody = validSignUpBody({ password: commonPassword, confirmPassword: commonPassword })
+        const signUpResponse = await authApi.signUp(requestBody)
+
+        expect(signUpResponse.status(), await signUpResponse.text()).toBe(422)
+        const signUpResponseBody: SignUpResponses[422] = await signUpResponse.json()
+        expect(signUpResponseBody.error).toBe('This password is too common. Choose one that is harder to guess.')
+        expect(signUpResponseBody.code).toBe('password_too_common')
+        expect(signUpResponseBody.fields?.password).toBe('This password is too common. Choose one that is harder to guess.')
+        expect(signUpResponseBody.rules).toContain('common')
+    })
+
+    test('shopper cannot sign up with a different confirmation password', async ({ authApi }) => {
+
+        const mismatchedPassword = 'Password1!23!'
+        const requestBody = validSignUpBody({ confirmPassword: mismatchedPassword })
+        const signUpResponse = await authApi.signUp(requestBody)
+
+        expect(signUpResponse.status(), await signUpResponse.text()).toBe(422)
+        const signUpResponseBody: SignUpResponses[422] = await signUpResponse.json()
+        expect(signUpResponseBody.error).toBe('Passwords do not match.')
+        expect(signUpResponseBody.code).toBe('validation_failed')
+        expect(signUpResponseBody.fields?.confirmPassword).toBe('Passwords do not match.')
+        expect(signUpResponseBody.rules).toHaveLength(0)
     })
 })
