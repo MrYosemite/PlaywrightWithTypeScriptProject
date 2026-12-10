@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import type { ContinueWithNorthWindBody, SignUpBody } from '../api/auth.api'
-import { NORTHWIND_CALLBACK_PATH, NORTHWIND_CLIENT_ID, NorthWindAuthorizeParams, NorthWindSignInForm } from '../api/northwind-id.api'
-import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../test-data/accounts'
+import type { SignUpBody } from '../api/auth.api'
+import { NORTHWIND_CALLBACK_PATH, NORTHWIND_CLIENT_ID, type NorthWindAuthorizeParams } from '../api/northwind-id.api'
 
 export const VALID_PASSWORD = 'Password1!3!' as const
 
@@ -15,11 +14,8 @@ export const validSignUpBody = (overrides: Partial<SignUpBody> = {}): SignUpBody
     ...overrides,
 })
 
-export const validSignUpWithNorthWindBody = (overrides: Partial<NorthWindSignInForm> = {}): NorthWindSignInForm => ({
+export const northWindAuthorizeParams = (): NorthWindAuthorizeParams => ({
     client_id: NORTHWIND_CLIENT_ID,
     redirect_uri: `${process.env.SHOPLAB_BASE_URL ?? 'http://localhost:3000'}${NORTHWIND_CALLBACK_PATH}`,
     state: `st_${randomUUID()}`,
-    email: NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.email,
-    password: NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.password,
-    ...overrides,
 })
