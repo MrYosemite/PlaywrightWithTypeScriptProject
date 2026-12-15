@@ -5,8 +5,8 @@ import { NORTHWIND_CALLBACK_PATH, NORTHWIND_CLIENT_ID, type NorthWindAuthorizePa
 export const VALID_PASSWORD = 'Password1!3!' as const
 
 export const validSignUpBody = (overrides: Partial<SignUpBody> = {}): SignUpBody => ({
-    firstName: 'Mister',
-    lastName: 'Yosemite',
+    firstName: 'Jamie',
+    lastName: 'Reed',
     email: `shoplab-${randomUUID()}@example.test`,
     password: VALID_PASSWORD,
     confirmPassword: VALID_PASSWORD,

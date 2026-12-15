@@ -41,11 +41,11 @@ export const INVALID_PASSWORDS: InvalidPasswordCase[] = [
 
 export const VALID_NAMES: ValidNameCase[] = [
     { reason: 'is exactly 50 characters', name: 'a'.repeat(50) },
-    { reason: 'contains non-Latin letters', name: 'Κώστας' },
+    { reason: 'contains non-Latin letters', name: 'Ζωή' },
     { reason: 'contains an apostrophe', name: "O'Brien" },
     { reason: 'contains a hyphen', name: 'Anne-Marie' },
     { reason: 'contains a space', name: 'Mary Ann' },
-    { reason: 'has spaces around it', name: '  Kos  ' },
+    { reason: 'has spaces around it', name: '  Jamie  ' },
     { reason: 'is 50 characters with spaces around it', name: '  ' + 'a'.repeat(50) + '  ' }
 ]
 
@@ -53,7 +53,7 @@ export const INVALID_NAMES: InvalidNameCase[] = [
     { reason: 'is empty', name: '', error: (label) => `Enter your ${label}.`, code: 'validation_failed' },
     { reason: 'contains only spaces', name: '   ', error: (label) => `Enter your ${label}.`, code: 'validation_failed' },
     { reason: 'is more than 50 characters', name: 'a'.repeat(51), error: () => 'Must be at most 50 characters.', code: 'validation_failed' },
-    { reason: 'contains a digit', name: 'K0s', error: () => 'Names may contain letters, spaces, apostrophes and hyphens.', code: 'validation_failed' },
-    { reason: 'contains a symbol', name: 'Kos!', error: () => 'Names may contain letters, spaces, apostrophes and hyphens.', code: 'validation_failed' },
+    { reason: 'contains a digit', name: 'J4mie', error: () => 'Names may contain letters, spaces, apostrophes and hyphens.', code: 'validation_failed' },
+    { reason: 'contains a symbol', name: 'Jamie!', error: () => 'Names may contain letters, spaces, apostrophes and hyphens.', code: 'validation_failed' },
     { reason: 'contains only digits', name: '123', error: () => 'Names may contain letters, spaces, apostrophes and hyphens.', code: 'validation_failed' },
 ]
