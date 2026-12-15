@@ -2,7 +2,7 @@ import type { ContinueWithNorthWindResponses, SignUpResponses } from '../../api/
 import { northWindAuthorizeParams, validSignUpBody } from '../../factories/sign-up.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../../test-data/accounts'
-import { INVALID_PASSWORDS, VALID_PASSWORDS } from '../../test-data/password-rules'
+import { INVALID_PASSWORDS, VALID_PASSWORDS } from '../../test-data/sign-up-rules'
 
 
 test.describe('Successful sign up', () => {
