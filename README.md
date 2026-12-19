@@ -27,7 +27,7 @@ The tests default to `http://localhost:3000`. Set `SHOPLAB_BASE_URL` in your env
 | --- | --- |
 | Run all ShopLab tests | `npx playwright test` |
 | Run the UI suite | `npx playwright test tests/ui` |
-| Run the API suite once | `npx playwright test tests/api --project=chromium` |
+| Run the API suite once | `npx playwright test --project=api` |
 | Run a single spec | `npx playwright test tests/ui/cart.spec.ts --project=chromium` |
 | Check TypeScript | `npx tsc --noEmit` |
 | List discovered tests | `npx playwright test --list` |
