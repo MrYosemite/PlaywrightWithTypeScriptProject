@@ -1,4 +1,4 @@
-import type { ContinueWithNorthWindResponses, SignUpResponses } from '../../api/auth.api'
+import type { ContinueWithNorthWindResponses, GetMyProfileResponses, SignUpResponses } from '../../api/auth.api'
 import { northWindAuthorizeParams, validSignUpBody } from '../../factories/sign-up.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../../test-data/accounts'
@@ -22,6 +22,20 @@ test.describe('Successful sign up', () => {
         expect(user.lastName).toBe(requestBody.lastName)
         expect(user.role).toBe('customer')
         expect(typeof user.id).toBe('number')
+    })
+
+    test('new shopper is signed in after signing up', { tag: '@smoke' }, async ({ authApi, createdUserIds }) => {
+
+        const signUpResponse = await authApi.signUp(validSignUpBody())
+        expect(signUpResponse.status(), await signUpResponse.text()).toBe(201)
+        const signUpResponseBody: SignUpResponses[201] = await signUpResponse.json()
+        const user = signUpResponseBody.user
+        createdUserIds.push(user.id)
+
+        const signedInUserResponse = await authApi.getSignedInUser()
+        expect(signedInUserResponse.status(), await signedInUserResponse.text()).toBe(200)
+        const signedInUserResponseBody: GetMyProfileResponses[200] = await signedInUserResponse.json()
+        expect(signedInUserResponseBody.user.id).toBe(user.id)
     })
 
     test('new shopper can sign up with a NorthWind account', { tag: '@smoke' }, async ({ authApi, northWindIdApi, createdUserIds }) => {
