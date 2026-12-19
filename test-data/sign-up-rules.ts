@@ -101,3 +101,11 @@ export const TERMS_NOT_ACCEPTED = [
     { reason: 'are missing', acceptTerms: undefined },
     { reason: 'are not accepted', acceptTerms: false as true },
 ]
+
+export const MISSING_FIELDS = [
+    { field: 'firstName', error: 'Enter your first name.', code: 'validation_failed', rules: [] },
+    { field: 'lastName', error: 'Enter your last name.', code: 'validation_failed', rules: [] },
+    { field: 'email', error: 'Enter your email address.', code: 'validation_failed', rules: [] },
+    { field: 'password', error: 'Enter a password.', code: 'validation_failed', rules: ['length', 'upper', 'lower', 'digit', 'symbol'] },
+    { field: 'confirmPassword', error: 'Passwords do not match.', code: 'validation_failed', rules: [] },
+] as const

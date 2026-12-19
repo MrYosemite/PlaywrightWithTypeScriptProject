@@ -2,7 +2,7 @@ import type { ContinueWithNorthWindResponses, GetMyProfileResponses, SignUpRespo
 import { northWindAuthorizeParams, validSignUpBody } from '../../factories/sign-up.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../../test-data/accounts'
-import { INVALID_NAMES, INVALID_PASSWORDS, NAME_FIELDS, VALID_EMAILS, INVALID_EMAILS, VALID_NAMES, VALID_PASSWORDS, TERMS_NOT_ACCEPTED } from '../../test-data/sign-up-rules'
+import { INVALID_NAMES, INVALID_PASSWORDS, NAME_FIELDS, VALID_EMAILS, INVALID_EMAILS, VALID_NAMES, VALID_PASSWORDS, TERMS_NOT_ACCEPTED, MISSING_FIELDS } from '../../test-data/sign-up-rules'
 
 
 test.describe('Successful sign up', () => {
@@ -240,4 +240,19 @@ test.describe('Unsuccessful sign up', () => {
         expect(signUpResponseBody.fields?.password).toBe('Password must not contain your e-mail name.')
         expect(signUpResponseBody.rules).toContain('email')
     })
+
+    for (const { field, error, code, rules } of MISSING_FIELDS) {
+        test(`shopper cannot sign up when ${field} is missing`, async ({ authApi }) => {
+
+            const requestBody = validSignUpBody({ [field]: undefined })
+            const signUpResponse = await authApi.signUp(requestBody)
+
+            expect(signUpResponse.status(), await signUpResponse.text()).toBe(422)
+            const signUpResponseBody: SignUpResponses[422] = await signUpResponse.json()
+            expect(signUpResponseBody.error).toBe(error)
+            expect(signUpResponseBody.code).toBe(code)
+            expect(signUpResponseBody.fields?.[field]).toBe(error)
+            expect(signUpResponseBody.rules).toEqual(rules)
+        })
+    }
 })
