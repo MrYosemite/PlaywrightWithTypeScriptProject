@@ -220,4 +220,24 @@ test.describe('Unsuccessful sign up', () => {
             expect(signUpResponseBody.rules).toHaveLength(0)
         })
     }
+
+    test('shopper cannot sign up with a password that contains the email name', async ({ authApi }) => {
+
+        const emailName = 'jamie123'
+        const password = emailName + '!X'
+        const requestBody = validSignUpBody({
+            email: `${emailName}@example.com`,
+            password,
+            confirmPassword: password
+        })
+
+        const signUpResponse = await authApi.signUp(requestBody)
+
+        expect(signUpResponse.status(), await signUpResponse.text()).toBe(422)
+        const signUpResponseBody: SignUpResponses[422] = await signUpResponse.json()
+        expect(signUpResponseBody.error).toBe('Password must not contain your e-mail name.')
+        expect(signUpResponseBody.code).toBe('validation_failed')
+        expect(signUpResponseBody.fields?.password).toBe('Password must not contain your e-mail name.')
+        expect(signUpResponseBody.rules).toContain('email')
+    })
 })
