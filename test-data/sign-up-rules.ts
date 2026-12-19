@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto'
+
 export type ValidPasswordCase = {
     reason: string
     password: string
@@ -16,6 +18,19 @@ export type ValidNameCase = {
 
 export type InvalidNameCase = ValidNameCase & {
     error: (label: string) => string
+    code: string
+}
+
+// A function, because a valid email creates a user and must be different in every test run.
+export type ValidEmailCase = {
+    reason: string
+    email: () => string
+}
+
+export type InvalidEmailCase = {
+    reason: string
+    email: string
+    error: string
     code: string
 }
 
@@ -56,4 +71,33 @@ export const INVALID_NAMES: InvalidNameCase[] = [
     { reason: 'contains a digit', name: 'J4mie', error: () => 'Names may contain letters, spaces, apostrophes and hyphens.', code: 'validation_failed' },
     { reason: 'contains a symbol', name: 'Jamie!', error: () => 'Names may contain letters, spaces, apostrophes and hyphens.', code: 'validation_failed' },
     { reason: 'contains only digits', name: '123', error: () => 'Names may contain letters, spaces, apostrophes and hyphens.', code: 'validation_failed' },
+]
+
+export const VALID_EMAILS: ValidEmailCase[] = [
+    { reason: 'is exactly 254 characters', email: () => randomUUID().padEnd(241, 'a') + '@example.test' },
+    { reason: 'has 2 characters after the last dot', email: () => `shoplab-${randomUUID()}@example.co` },
+    { reason: 'contains a plus sign', email: () => `shoplab-${randomUUID()}+tag@example.test` },
+    { reason: 'contains a dot before the @', email: () => `shoplab.${randomUUID()}@example.test` },
+    { reason: 'has a subdomain', email: () => `shoplab-${randomUUID()}@mail.example.test` },
+    { reason: 'is in uppercase', email: () => `shoplab-${randomUUID()}@example.test`.toUpperCase() },
+]
+
+export const INVALID_EMAILS: InvalidEmailCase[] = [
+    { reason: 'is empty', email: '', error: 'Enter your email address.', code: 'validation_failed' },
+    { reason: 'contains only spaces', email: '   ', error: 'Enter your email address.', code: 'validation_failed' },
+    { reason: 'does not contain an @', email: 'jamie.example.test', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'has nothing before the @', email: '@example.test', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'has nothing after the @', email: 'jamie@', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'contains two @', email: 'jamie@@example.test', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'has no dot in the domain', email: 'jamie@example', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'has only 1 character after the last dot', email: 'jamie@example.t', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'contains a space', email: 'jamie reed@example.test', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'starts with a space', email: ' jamie@example.test', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'ends with a space', email: 'jamie@example.test ', error: 'Enter a valid email address.', code: 'validation_failed' },
+    { reason: 'is more than 254 characters', email: 'a'.repeat(242) + '@example.test', error: 'Enter a valid email address.', code: 'validation_failed' },
+]
+
+export const TERMS_NOT_ACCEPTED = [
+    { reason: 'are missing', acceptTerms: undefined },
+    { reason: 'are not accepted', acceptTerms: false as true },
 ]
