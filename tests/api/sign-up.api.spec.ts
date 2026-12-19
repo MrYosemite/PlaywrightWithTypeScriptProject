@@ -2,7 +2,7 @@ import type { ContinueWithNorthWindResponses, SignUpResponses } from '../../api/
 import { northWindAuthorizeParams, validSignUpBody } from '../../factories/sign-up.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../../test-data/accounts'
-import { INVALID_PASSWORDS, VALID_PASSWORDS } from '../../test-data/sign-up-rules'
+import { INVALID_NAMES, INVALID_PASSWORDS, NAME_FIELDS, VALID_NAMES, VALID_PASSWORDS } from '../../test-data/sign-up-rules'
 
 
 test.describe('Successful sign up', () => {
@@ -65,6 +65,21 @@ test.describe('Successful sign up', () => {
             const user = signUpResponseBody.user
             createdUserIds.push(user.id)
         })
+    }
+
+    for (const { field, label } of NAME_FIELDS) {
+        for (const fieldCase of VALID_NAMES) {
+            test(`new shopper can sign up with a ${label} that ${fieldCase.reason}`, async ({ authApi, createdUserIds }) => {
+                const requestBody = validSignUpBody({ [field]: fieldCase.name })
+                const signUpResponse = await authApi.signUp(requestBody)
+
+                expect(signUpResponse.status(), await signUpResponse.text()).toBe(201)
+                const signUpResponseBody: SignUpResponses[201] = await signUpResponse.json()
+                const user = signUpResponseBody.user
+                createdUserIds.push(user.id)
+                expect(user[field]).toBe(fieldCase.name.trim())
+            })
+        }
     }
 })
 
@@ -133,4 +148,20 @@ test.describe('Unsuccessful sign up', () => {
         expect(signUpResponseBody.fields?.confirmPassword).toBe('Passwords do not match.')
         expect(signUpResponseBody.rules).toHaveLength(0)
     })
+
+    for (const { field, label } of NAME_FIELDS) {
+        for (const fieldCase of INVALID_NAMES) {
+            test(`shopper cannot sign up with a ${label} that ${fieldCase.reason}`, async ({ authApi }) => {
+                const requestBody = validSignUpBody({ [field]: fieldCase.name })
+                const signUpResponse = await authApi.signUp(requestBody)
+
+                expect(signUpResponse.status(), await signUpResponse.text()).toBe(422)
+                const signUpResponseBody: SignUpResponses[422] = await signUpResponse.json()
+                expect(signUpResponseBody.error).toBe(fieldCase.error(label))
+                expect(signUpResponseBody.code).toBe(fieldCase.code)
+                expect(signUpResponseBody.fields?.[field]).toBe(fieldCase.error(label))
+                expect(signUpResponseBody.rules).toHaveLength(0)
+            })
+        }
+    }
 })
