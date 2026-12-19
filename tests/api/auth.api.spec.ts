@@ -11,8 +11,8 @@ test('check auth', async ({ authApi }) => {
 
 test('succesfull sign up', async ({ authApi, usersApi }) => {
     const requestBody: SignUpBody = {
-        firstName: 'Kos',
-        lastName: 'Dan',
+        firstName: 'Jamie',
+        lastName: 'Reed',
         email: `shoplab-${randomUUID()}@example.test`,
         password: '!R0cktr0n!',
         confirmPassword: '!R0cktr0n!',

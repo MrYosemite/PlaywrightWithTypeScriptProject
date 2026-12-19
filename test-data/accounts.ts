@@ -166,3 +166,10 @@ export const FINANCE_STAFF = {
     password: 'Adm1n!Pass',
     notes: 'finance staff'
 } as const
+
+export const NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT = {
+    email: 'jordan.partner@example.com',
+    password: CUSTOMER_WITH_UK_ADDRESS.password,
+    firstName: 'Jordan',
+    lastName: 'Lee',
+} as const
