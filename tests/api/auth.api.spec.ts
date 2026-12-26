@@ -6,4 +6,5 @@ test('check auth', async ({ authApi }) => {
     expect(response.status()).toBe(200)
     const responseBody: CheckEmailAvailabilityResponses[200] = await response.json()
     console.log(responseBody.available)
+    const x: number = 'hello'
 })
