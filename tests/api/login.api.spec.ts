@@ -3,14 +3,14 @@ import { validLoginBody } from '../../factories/login.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { HTTP_STATUS } from '../../test-data/http-status'
-import { VALID_LOGIN_EMAILS } from '../../test-data/login-rules'
+import { INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, VALID_LOGIN_EMAILS } from '../../test-data/login-rules'
 
 
 test.describe('Successful login', () => {
 
-    for (const loginEmail of VALID_LOGIN_EMAILS) {
-        test(`user should be able to log in with an email that ${loginEmail.reason}`, async ({ authApi }) => {
-            const requestBody = validLoginBody({ email: loginEmail.changeEmail(CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS.email) })
+    for (const { reason, changeEmail } of VALID_LOGIN_EMAILS) {
+        test(`user should be able to log in with an email that ${reason}`, async ({ authApi }) => {
+            const requestBody = validLoginBody({ email: changeEmail(CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS.email) })
             const response = await authApi.login(requestBody)
             expect(response.status(), await response.text()).toBe(HTTP_STATUS.ok)
             const loginResponseBody: LoginResponses[200] = await response.json()
@@ -29,6 +29,25 @@ test.describe('Successful login', () => {
             expect(profileResponse.status()).toBe(HTTP_STATUS.ok)
             const profileResponseBody: GetMyProfileResponses[200] = await profileResponse.json()
             expect(profileResponseBody.user.id).toBe(user.id)
+        })
+    }
+})
+
+test.describe('Unsuccessful login', () => {
+
+    for (const { reason, changeCredentials } of INVALID_CREDENTIALS) {
+        test(`user cannot log in when ${reason}`, async ({ authApi, createUser }) => {
+
+            const user = await createUser()
+            const response = await authApi.login(changeCredentials(user))
+            expect(response.status(), await response.text()).toBe(HTTP_STATUS.unauthorized)
+            const loginResponseBody: LoginResponses[401] = await response.json()
+
+            expect(loginResponseBody.error).toBe(INVALID_CREDENTIALS_ERROR.error)
+            expect(loginResponseBody.code).toBe(INVALID_CREDENTIALS_ERROR.code)
+
+            const profileResponse = await authApi.getSignedInUser()
+            expect(profileResponse.status()).toBe(HTTP_STATUS.unauthorized)
         })
     }
 })
