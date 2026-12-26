@@ -3,7 +3,7 @@ import { validLoginBody } from '../../factories/login.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { HTTP_STATUS } from '../../test-data/http-status'
-import { ACCOUNT_LOCKOUT, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
+import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
 
 
 test.describe('Successful login', () => {
@@ -84,5 +84,24 @@ test.describe('Unsuccessful login', () => {
         expect(lastResponseBody.error).toBe(ACCOUNT_LOCKOUT.error)
         expect(lastResponseBody.code).toBe(ACCOUNT_LOCKOUT.code)
         expect(lastResponseBody.retryAfterSeconds).toBe(ACCOUNT_LOCKOUT.retryAfterSeconds)
+
+        const correctPasswordResponse = await authApi.login({ email: user.email, password: user.password })
+        expect(correctPasswordResponse.status(), await correctPasswordResponse.text()).toBe(HTTP_STATUS.locked)
     })
+
+    for (const { accountStatus, error, code } of BLOCKED_ACCOUNTS) {
+        test(`user cannot log in when the account is ${accountStatus}`, async ({ authApi, createUser }) => {
+
+            const user = await createUser({ status: accountStatus })
+            const response = await authApi.login({ email: user.email, password: user.password })
+            expect(response.status(), await response.text()).toBe(HTTP_STATUS.forbidden)
+            const loginResponseBody: LoginResponses[403] = await response.json()
+
+            expect(loginResponseBody.error).toBe(error)
+            expect(loginResponseBody.code).toBe(code)
+
+            const profileResponse = await authApi.getSignedInUser()
+            expect(profileResponse.status()).toBe(HTTP_STATUS.unauthorized)
+        })
+    }
 })
