@@ -3,7 +3,7 @@ import { validLoginBody } from '../../factories/login.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { HTTP_STATUS } from '../../test-data/http-status'
-import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, REMEMBER_ME, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
+import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, LOGIN_ROLES, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, NOT_SIGNED_IN, REMEMBER_ME, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
 
 
 test.describe('Successful login', () => {
@@ -37,9 +37,25 @@ test.describe('Successful login', () => {
 
             const response = await authApi.login(validLoginBody({ remember }))
             expect(response.status(), await response.text()).toBe(HTTP_STATUS.ok)
-            
+
             const cookie = response.headers()['set-cookie']
             expect(cookie.includes(REMEMBER_ME.cookieMaxAge)).toBe(remember)
+        })
+    }
+
+    for (const role of LOGIN_ROLES) {
+        test(`user with the ${role} role can log in`, async ({ authApi, createUser }) => {
+
+            const user = await createUser({ role })
+            const loginResponse = await authApi.login({ email: user.email, password: user.password })
+            expect(loginResponse.status(), await loginResponse.text()).toBe(HTTP_STATUS.ok)
+
+            const profileResponse = await authApi.getSignedInUser()
+            expect(profileResponse.status(), await profileResponse.text()).toBe(HTTP_STATUS.ok)
+
+            const profileResponseBody: GetMyProfileResponses[200] = await profileResponse.json()
+            expect(profileResponseBody.user.id).toBe(user.id)
+            expect(profileResponseBody.user.role).toBe(role)
         })
     }
 })
@@ -115,4 +131,13 @@ test.describe('Unsuccessful login', () => {
             expect(profileResponse.status()).toBe(HTTP_STATUS.unauthorized)
         })
     }
+
+    test('user who has not logged in is not signed in', async ({ authApi }) => {
+
+        const response = await authApi.getSignedInUser()
+        expect(response.status()).toBe(HTTP_STATUS.unauthorized)
+        const responseBody: GetMyProfileResponses[401] = await response.json()
+        expect(responseBody.code).toBe(NOT_SIGNED_IN.code)
+        expect(responseBody.error).toBe(NOT_SIGNED_IN.error)
+    })
 })
