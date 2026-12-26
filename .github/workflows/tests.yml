@@ -3,12 +3,41 @@ name: Tests
 on: push
 
 jobs:
-  type-check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npx tsc --noEmit
+    type-check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+            - run: npm ci
+            - run: npx tsc --noEmit
+
+    api-tests:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Download the tests
+              uses: actions/checkout@v7
+
+            - name: Download ShopLab
+              uses: actions/checkout@v7
+              with:
+                  repository: MrYosemite/ShopLab
+                  path: shoplab
+
+            - name: Install Node
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+
+            - name: Install packages
+              run: npm ci
+
+            - name: Start ShopLab
+              run: node shoplab/server.mjs > shoplab.log 2>&1 &
+
+            - name: Wait until ShopLab is ready
+              run: curl -sf --retry 30 --retry-delay 1 --retry-all-errors http://localhost:3000/health/ready
+
+            - name: Run the API tests
+              run: npx playwright test --project=api
