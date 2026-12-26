@@ -22,7 +22,6 @@ export type InvalidNameCase = ValidNameCase & {
     rules: string[]
 }
 
-// A function, because a valid email creates a user and must be different in every test run.
 export type ValidEmailCase = {
     reason: string
     email: () => string
