@@ -3,7 +3,7 @@ import { validLoginBody } from '../../factories/login.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { HTTP_STATUS } from '../../test-data/http-status'
-import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
+import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, REMEMBER_ME, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
 
 
 test.describe('Successful login', () => {
@@ -29,6 +29,17 @@ test.describe('Successful login', () => {
             expect(profileResponse.status()).toBe(HTTP_STATUS.ok)
             const profileResponseBody: GetMyProfileResponses[200] = await profileResponse.json()
             expect(profileResponseBody.user.id).toBe(user.id)
+        })
+    }
+
+    for (const { reason, remember } of REMEMBER_ME.cases) {
+        test(`user ${reason}`, async ({ authApi }) => {
+
+            const response = await authApi.login(validLoginBody({ remember }))
+            expect(response.status(), await response.text()).toBe(HTTP_STATUS.ok)
+            
+            const cookie = response.headers()['set-cookie']
+            expect(cookie.includes(REMEMBER_ME.cookieMaxAge)).toBe(remember)
         })
     }
 })
