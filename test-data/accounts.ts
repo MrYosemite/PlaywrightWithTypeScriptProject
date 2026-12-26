@@ -6,7 +6,9 @@ const SHOPLAB_TEST_VISA = {
 } as const
 
 export const CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex@example.com',
     phone: '+49 30 1234567',
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -15,7 +17,9 @@ export const CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_1 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w1@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -24,7 +28,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_1 = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_2 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w2@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -33,7 +39,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_2 = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_3 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w3@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -42,7 +50,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_3 = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_4 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w4@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -51,7 +61,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_4 = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_5 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w5@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -60,7 +72,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_5 = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_6 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w6@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -69,7 +83,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_6 = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_7 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w7@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -78,7 +94,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_7 = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_8 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w8@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -87,7 +105,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_8 = {
 } as const
 
 export const CUSTOMER_FOR_PARALLEL_RUNS_9 = {
-    name: 'Alex Morgan',
+    firstName: 'Alex',
+    lastName: 'Morgan',
+    role: 'customer',
     email: 'alex+w9@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Alex Morgan' },
@@ -96,7 +116,9 @@ export const CUSTOMER_FOR_PARALLEL_RUNS_9 = {
 } as const
 
 export const ADMIN_CASEY_BROOKS = {
-    name: 'Casey Brooks',
+    firstName: 'Casey',
+    lastName: 'Brooks',
+    role: 'admin',
     email: 'casey@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Casey Brooks' },
@@ -105,7 +127,9 @@ export const ADMIN_CASEY_BROOKS = {
 } as const
 
 export const CATALOGUE_MANAGER = {
-    name: 'Casey Brooks',
+    firstName: 'Casey',
+    lastName: 'Brooks',
+    role: 'catalogue_manager',
     email: 'casey.catalogue@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Casey Brooks' },
@@ -114,7 +138,9 @@ export const CATALOGUE_MANAGER = {
 } as const
 
 export const CUSTOMER_WITH_ORDERS_IN_EVERY_STATUS = {
-    name: 'Chris Walker',
+    firstName: 'Chris',
+    lastName: 'Walker',
+    role: 'customer',
     email: 'chris@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Chris Walker' },
@@ -123,7 +149,9 @@ export const CUSTOMER_WITH_ORDERS_IN_EVERY_STATUS = {
 } as const
 
 export const ADMIN_JORDAN_LEE = {
-    name: 'Jordan Lee',
+    firstName: 'Jordan',
+    lastName: 'Lee',
+    role: 'admin',
     email: 'jordan@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Jordan Lee' },
@@ -132,7 +160,9 @@ export const ADMIN_JORDAN_LEE = {
 } as const
 
 export const CUSTOMER_WITH_ORDER_PLACED_TODAY = {
-    name: 'Robin Park',
+    firstName: 'Robin',
+    lastName: 'Park',
+    role: 'customer',
     email: 'robin@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Robin Park' },
@@ -141,7 +171,9 @@ export const CUSTOMER_WITH_ORDER_PLACED_TODAY = {
 } as const
 
 export const SUPPORT_STAFF = {
-    name: 'Robin Park',
+    firstName: 'Robin',
+    lastName: 'Park',
+    role: 'support',
     email: 'robin.support@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Robin Park' },
@@ -150,7 +182,9 @@ export const SUPPORT_STAFF = {
 } as const
 
 export const CUSTOMER_WITH_UK_ADDRESS = {
-    name: 'Sam Taylor',
+    firstName: 'Sam',
+    lastName: 'Taylor',
+    role: 'customer',
     email: 'sam@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Sam Taylor' },
@@ -159,7 +193,9 @@ export const CUSTOMER_WITH_UK_ADDRESS = {
 } as const
 
 export const FINANCE_STAFF = {
-    name: 'Sam Taylor',
+    firstName: 'Sam',
+    lastName: 'Taylor',
+    role: 'finance',
     email: 'sam.finance@example.com',
     phone: null,
     testCard: { ...SHOPLAB_TEST_VISA, name: 'Sam Taylor' },
