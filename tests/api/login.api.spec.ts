@@ -3,7 +3,7 @@ import { validLoginBody } from '../../factories/login.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { HTTP_STATUS } from '../../test-data/http-status'
-import { INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, VALID_LOGIN_EMAILS } from '../../test-data/login-rules'
+import { ACCOUNT_LOCKOUT, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
 
 
 test.describe('Successful login', () => {
@@ -66,4 +66,23 @@ test.describe('Unsuccessful login', () => {
             expect(profileResponse.status()).toBe(HTTP_STATUS.unauthorized)
         })
     }
+
+    test('user account is locked after too many failed logins', async ({ authApi, createUser }) => {
+
+        const user = await createUser()
+        const wrongCredentials = { email: user.email, password: WRONG_PASSWORD }
+
+        for (let attempt = 1; attempt < ACCOUNT_LOCKOUT.maxFailedLogins; attempt++) {
+            const response = await authApi.login(wrongCredentials)
+            expect(response.status(), `attempt ${attempt}`).toBe(HTTP_STATUS.unauthorized)
+        }
+
+        const lastResponse = await authApi.login(wrongCredentials)
+        expect(lastResponse.status(), await lastResponse.text()).toBe(HTTP_STATUS.locked)
+        const lastResponseBody: LoginResponses[423] = await lastResponse.json()
+
+        expect(lastResponseBody.error).toBe(ACCOUNT_LOCKOUT.error)
+        expect(lastResponseBody.code).toBe(ACCOUNT_LOCKOUT.code)
+        expect(lastResponseBody.retryAfterSeconds).toBe(ACCOUNT_LOCKOUT.retryAfterSeconds)
+    })
 })
