@@ -3,7 +3,7 @@ import { validLoginBody } from '../../factories/login.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { HTTP_STATUS } from '../../test-data/http-status'
-import { INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, VALID_LOGIN_EMAILS } from '../../test-data/login-rules'
+import { INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, VALID_LOGIN_EMAILS } from '../../test-data/login-rules'
 
 
 test.describe('Successful login', () => {
@@ -45,6 +45,22 @@ test.describe('Unsuccessful login', () => {
 
             expect(loginResponseBody.error).toBe(INVALID_CREDENTIALS_ERROR.error)
             expect(loginResponseBody.code).toBe(INVALID_CREDENTIALS_ERROR.code)
+
+            const profileResponse = await authApi.getSignedInUser()
+            expect(profileResponse.status()).toBe(HTTP_STATUS.unauthorized)
+        })
+    }
+
+    for (const { reason, changes, error, fields } of MISSING_CREDENTIALS) {
+        test(`user cannot log in when ${reason}`, async ({ authApi }) => {
+
+            const response = await authApi.login(validLoginBody(changes))
+            expect(response.status(), await response.text()).toBe(HTTP_STATUS.unprocessableContent)
+            const loginResponseBody: LoginResponses[422] = await response.json()
+
+            expect(loginResponseBody.error).toBe(error)
+            expect(loginResponseBody.code).toBe(MISSING_CREDENTIALS_CODE)
+            expect(loginResponseBody.fields).toEqual(fields)
 
             const profileResponse = await authApi.getSignedInUser()
             expect(profileResponse.status()).toBe(HTTP_STATUS.unauthorized)
