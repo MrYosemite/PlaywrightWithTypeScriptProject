@@ -16,6 +16,8 @@ import { ProductsPage } from '../pages/products.page'
 import { SignInPage } from '../pages/sign-in.page'
 import { CartApi, type AddItemResponses } from '../api/cart.api'
 import { WIRELESS_MOUSE } from '../test-data/products'
+import { ListUsersResponses, TestFixturesApi } from '../api/test-fixtures.api'
+import { HTTP_STATUS } from '../test-data/http-status'
 
 export const test = base.extend<{
     cartPage: CartPage
@@ -34,6 +36,7 @@ export const test = base.extend<{
     createAccountPage: CreateAccountPage
     productsPage: ProductsPage
     signInPage: SignInPage
+    createdUserEmails: string[]
 }>({
     mainPage: async ({ page }, use) => {
         const mainPage = new MainPage(page)
@@ -94,7 +97,20 @@ export const test = base.extend<{
         ])
         await cartPage.open()
         await use(cartPage)
-    }
+    },
+    createdUserEmails: async ({ request }, use) => {
+        const emails: string[] = []
+        await use(emails)
+
+        const testFixturesApi = new TestFixturesApi(request)
+        const listResponse = await testFixturesApi.listUsers()
+        expect(listResponse.status()).toBe(HTTP_STATUS.ok)
+        const users: ListUsersResponses[200] = await listResponse.json()
+        for (const user of users.filter(({ email }) => emails.includes(email))) {
+            const response = await testFixturesApi.deleteUser(user.id)
+            expect([204, 404]).toContain(response.status())
+        }
+    },
 })
 
 export { expect } from '@playwright/test'
