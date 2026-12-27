@@ -2,6 +2,32 @@ import { validSignUpBody } from '../../factories/sign-up.factory'
 import { test, expect } from '../../fixtures/ui.fixture'
 import { SIGNED_UP_PATH } from '../../test-data/sign-up-rules'
 
+test.describe('Sign up page', () => {
+
+    test.beforeEach(async ({ createAccountPage }) => {
+        await createAccountPage.open()
+    })
+
+    test('shows all sign up fields and buttons', async ({ createAccountPage }) => {
+        await expect(createAccountPage.firstNameInput()).toBeVisible()
+        await expect(createAccountPage.lastNameInput()).toBeVisible()
+        await expect(createAccountPage.emailInput()).toBeVisible()
+        await expect(createAccountPage.passwordInput()).toBeVisible()
+        await expect(createAccountPage.confirmPasswordInput()).toBeVisible()
+        await expect(createAccountPage.birthYearInput()).toBeVisible()
+        await expect(createAccountPage.acceptTermsCheckbox()).toBeVisible()
+        await expect(createAccountPage.sendOccasionalOffersCheckbox()).toBeVisible()
+        await expect(createAccountPage.createAccountButton()).toBeVisible()
+        await expect(createAccountPage.continueWithNorthwindButton()).toBeVisible()
+        await expect(createAccountPage.signInLink()).toBeVisible()
+    })
+
+    test('terms and offers are not ticked by default', async ({ createAccountPage }) => {
+        await expect(createAccountPage.acceptTermsCheckbox()).not.toBeChecked()
+        await expect(createAccountPage.sendOccasionalOffersCheckbox()).not.toBeChecked()
+    })
+})
+
 test.describe('Successful sign up', () => {
 
     test('new shopper can sign up with valid details', { tag: '@smoke' }, async ({ page, createAccountPage, mainPage, createdUserEmails }) => {
