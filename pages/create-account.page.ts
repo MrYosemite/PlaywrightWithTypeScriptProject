@@ -1,5 +1,6 @@
 import { Page, Locator } from '@playwright/test'
 import { MainPage } from './main.page'
+import { SignUpBody } from '../api/auth.api'
 
 export class CreateAccountPage extends MainPage {
 
@@ -101,5 +102,15 @@ export class CreateAccountPage extends MainPage {
 
     northwindPopupBlockedMessage(): Locator {
         return this.page.getByTestId('partner-popup-blocked')
+    }
+
+    async fillForm(user: SignUpBody): Promise<void> {
+        await this.firstNameInput().fill(user.firstName)
+        await this.lastNameInput().fill(user.lastName)
+        await this.emailInput().fill(user.email)
+        await this.passwordInput().fill(user.password)
+        await this.confirmPasswordInput().fill(user.confirmPassword)
+        await this.acceptTermsCheckbox().setChecked(Boolean(user.acceptTerms))
+        await this.sendOccasionalOffersCheckbox().check()
     }
 }
