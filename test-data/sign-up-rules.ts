@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
+export const SIGN_UP_PAGE_PATH = '/shop/register'
 export const SIGNED_UP_PATH = '/shop/account'
 
 export type ValidPasswordCase = {

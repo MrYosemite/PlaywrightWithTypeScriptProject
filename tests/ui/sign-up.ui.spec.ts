@@ -1,6 +1,6 @@
 import { validSignUpBody } from '../../factories/sign-up.factory'
 import { test, expect } from '../../fixtures/ui.fixture'
-import { SIGNED_UP_PATH } from '../../test-data/sign-up-rules'
+import { MISMATCHED_CONFIRM_PASSWORD, SIGN_UP_PAGE_PATH, SIGNED_UP_PATH, TERMS_NOT_ACCEPTED } from '../../test-data/sign-up-rules'
 
 test.describe('Sign up page', () => {
 
@@ -32,24 +32,44 @@ test.describe('Successful sign up', () => {
 
     test('new shopper can sign up with valid details', { tag: '@smoke' }, async ({ page, createAccountPage, mainPage, createdUserEmails }) => {
 
-        const { firstName, lastName, email, password, confirmPassword } = validSignUpBody()
-
+        const user = validSignUpBody()
+        
         await createAccountPage.open()
-        await createAccountPage.firstNameInput().fill(firstName)
-        await createAccountPage.lastNameInput().fill(lastName)
-        await createAccountPage.emailInput().fill(email)
-        await createAccountPage.passwordInput().fill(password)
-        await createAccountPage.confirmPasswordInput().fill(confirmPassword)
-        await createAccountPage.acceptTermsCheckbox().check()
-        await createAccountPage.sendOccasionalOffersCheckbox().check()
-        createdUserEmails.push(email)
+        await createAccountPage.fillForm(user)
+        createdUserEmails.push(user.email)
+        
         await createAccountPage.createAccountButton().click()
-
         await expect(page).toHaveURL(SIGNED_UP_PATH)
-        await expect(mainPage.accountMenuButton()).toHaveText(firstName)
+        await expect(mainPage.accountMenuButton()).toHaveText(user.firstName)
     })
 })
 
 test.describe('Unsuccessful sign up', () => {
+    test('new shopper cannot sign up with different confirmation password', async ({ page, createAccountPage, createdUserEmails }) => {
 
+        const user = validSignUpBody({ confirmPassword: MISMATCHED_CONFIRM_PASSWORD.confirmPassword })
+        
+        await createAccountPage.open()
+        await createAccountPage.fillForm(user)
+        createdUserEmails.push(user.email)
+        
+        await createAccountPage.createAccountButton().click()
+        await expect(createAccountPage.confirmPasswordError()).toBeVisible()
+        await expect(createAccountPage.confirmPasswordError()).toHaveText(MISMATCHED_CONFIRM_PASSWORD.error)
+        await expect(page).toHaveURL(SIGN_UP_PAGE_PATH)
+    })
+
+    test('new shopper cannot sign up without accepting terms', async ({ page, createAccountPage, createdUserEmails }) => {
+
+        const user = validSignUpBody({ acceptTerms: TERMS_NOT_ACCEPTED[0].acceptTerms })
+        
+        await createAccountPage.open()
+        await createAccountPage.fillForm(user)
+        createdUserEmails.push(user.email)
+        
+        await createAccountPage.createAccountButton().click()
+        await expect(createAccountPage.termsError()).toBeVisible()
+        await expect(createAccountPage.termsError()).toHaveText(TERMS_NOT_ACCEPTED[0].error)
+        await expect(page).toHaveURL(SIGN_UP_PAGE_PATH)
+    })
 })
