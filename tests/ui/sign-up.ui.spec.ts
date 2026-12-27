@@ -1,6 +1,7 @@
 import { validSignUpBody } from '../../factories/sign-up.factory'
 import { test, expect } from '../../fixtures/ui.fixture'
-import { MISMATCHED_CONFIRM_PASSWORD, SIGN_UP_PAGE_PATH, SIGNED_UP_PATH, TERMS_NOT_ACCEPTED } from '../../test-data/sign-up-rules'
+import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
+import { DUPLICATE_EMAIL, MISMATCHED_CONFIRM_PASSWORD, SIGN_UP_PAGE_PATH, SIGNED_UP_PATH, TERMS_NOT_ACCEPTED } from '../../test-data/sign-up-rules'
 
 test.describe('Sign up page', () => {
 
@@ -9,6 +10,7 @@ test.describe('Sign up page', () => {
     })
 
     test('shows all sign up fields and buttons', async ({ createAccountPage }) => {
+
         await expect(createAccountPage.firstNameInput()).toBeVisible()
         await expect(createAccountPage.lastNameInput()).toBeVisible()
         await expect(createAccountPage.emailInput()).toBeVisible()
@@ -23,6 +25,7 @@ test.describe('Sign up page', () => {
     })
 
     test('terms and offers are not ticked by default', async ({ createAccountPage }) => {
+        
         await expect(createAccountPage.acceptTermsCheckbox()).not.toBeChecked()
         await expect(createAccountPage.sendOccasionalOffersCheckbox()).not.toBeChecked()
     })
@@ -45,6 +48,7 @@ test.describe('Successful sign up', () => {
 })
 
 test.describe('Unsuccessful sign up', () => {
+
     test('new shopper cannot sign up with different confirmation password', async ({ page, createAccountPage, createdUserEmails }) => {
 
         const user = validSignUpBody({ confirmPassword: MISMATCHED_CONFIRM_PASSWORD.confirmPassword })
@@ -70,6 +74,20 @@ test.describe('Unsuccessful sign up', () => {
         await createAccountPage.createAccountButton().click()
         await expect(createAccountPage.termsError()).toBeVisible()
         await expect(createAccountPage.termsError()).toHaveText(TERMS_NOT_ACCEPTED[0].error)
+        await expect(page).toHaveURL(SIGN_UP_PAGE_PATH)
+    })
+
+    test('new shopper cannot sign up with an email that is already used by another account', async ({ page, createAccountPage }) => {
+
+        const user = validSignUpBody({ email: CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS.email })
+        
+        await createAccountPage.open()
+        await createAccountPage.fillForm(user)
+        
+        await createAccountPage.createAccountButton().click()
+        await expect(createAccountPage.registrationError()).toBeVisible()
+        await expect(createAccountPage.registrationError()).toContainText(DUPLICATE_EMAIL.error)
+        await expect(createAccountPage.signInInsteadLink()).toBeVisible()
         await expect(page).toHaveURL(SIGN_UP_PAGE_PATH)
     })
 })
