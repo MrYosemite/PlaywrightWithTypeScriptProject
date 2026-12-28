@@ -1,5 +1,8 @@
 import type { LoginBody } from '../api/auth.api'
 
+export const DEFAULT_LOGGED_IN_PATH = '/shop/account'
+export const CART_PATH = '/shop/cart'
+
 export type Credentials = Pick<LoginBody, 'email' | 'password'>
 
 export type ValidLoginEmailCase = {

@@ -1,5 +1,6 @@
 import { Page, Locator } from '@playwright/test'
 import { MainPage } from './main.page'
+import { LoginBody } from '../api/auth.api'
 
 export class SignInPage extends MainPage {
 
@@ -81,5 +82,11 @@ export class SignInPage extends MainPage {
 
     northwindPopupBlockedMessage(): Locator {
         return this.page.getByTestId('partner-popup-blocked')
+    }
+
+    async fillForm(user: LoginBody): Promise<void> {
+        await this.emailInput().fill(user.email)
+        await this.passwordInput().fill(user.password)
+        await this.keepMeSignedInCheckBox().setChecked(Boolean(user.remember))
     }
 }
