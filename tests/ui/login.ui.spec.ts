@@ -1,7 +1,7 @@
 import { validLoginBody } from '../../factories/login.factory'
 import { test, expect } from '../../fixtures/ui.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
-import { CART_PATH, DEFAULT_LOGGED_IN_PATH, EMPTY_EMAIL_ERROR, EMPTY_PASSWORD_ERROR, INVALID_CREDENTIALS_ERROR, LOGIN_PAGE_PATH, WRONG_PASSWORD } from '../../test-data/login-rules'
+import { ACCOUNT_LOCKOUT, CART_PATH, DEFAULT_LOGGED_IN_PATH, EMPTY_EMAIL_ERROR, EMPTY_PASSWORD_ERROR, INVALID_CREDENTIALS_ERROR, LOGIN_PAGE_PATH, WRONG_PASSWORD } from '../../test-data/login-rules'
 
 test.describe('Login page', () => {
 
@@ -50,7 +50,6 @@ test.describe('Successful login', () => {
 
         await cartPage.open()
         await cartPage.signInLink().click()
-
         await signInPage.fillForm(user)
         await signInPage.signInButton().click()
         await expect(page).toHaveURL(CART_PATH)
@@ -79,6 +78,30 @@ test.describe('Unsuccessful login', () => {
         await expect(signInPage.emailError()).toHaveText(EMPTY_EMAIL_ERROR)
         await expect(signInPage.passwordError()).toBeVisible()
         await expect(signInPage.passwordError()).toHaveText(EMPTY_PASSWORD_ERROR)
+        await expect(page).toHaveURL(LOGIN_PAGE_PATH)
+    })
+
+    test('user account is locked after too many failed logins', async ({ page, signInPage, createUser }) => {
+
+        const { email, password } = await createUser()
+        await signInPage.open()
+
+        for (let attempt = 1; attempt < ACCOUNT_LOCKOUT.maxFailedLogins; attempt++) {
+            await signInPage.fillForm({ email, password: WRONG_PASSWORD })
+            await signInPage.signInButton().click()
+            await expect(signInPage.loginError()).toBeVisible()
+            await expect(signInPage.loginError()).toHaveText(INVALID_CREDENTIALS_ERROR.error)
+        }
+
+        await signInPage.fillForm({ email, password: WRONG_PASSWORD })
+        await signInPage.signInButton().click()
+        await expect(signInPage.loginError()).toBeVisible()
+        await expect(signInPage.loginError()).toHaveText(ACCOUNT_LOCKOUT.error)
+
+        await signInPage.fillForm({ email, password })
+        await signInPage.signInButton().click()
+        await expect(signInPage.loginError()).toBeVisible()
+        await expect(signInPage.loginError()).toHaveText(ACCOUNT_LOCKOUT.error)
         await expect(page).toHaveURL(LOGIN_PAGE_PATH)
     })
 })
