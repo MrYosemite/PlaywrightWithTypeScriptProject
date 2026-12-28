@@ -1,19 +1,17 @@
-import { test as base, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test as base } from './user.fixture'
 import { AuthApi } from '../api/auth.api'
 import { CartApi } from '../api/cart.api'
 import { UsersApi } from '../api/users.api'
 import { CatalogueApi } from '../api/catalogue.api'
-import { type CreateUserBody, type CreateUserResponses, type GetVersionResponses, TestFixturesApi } from '../api/test-fixtures.api'
+import { type GetVersionResponses, TestFixturesApi } from '../api/test-fixtures.api'
 import { NorthWindIdApi } from '../api/northwind-id.api'
-import { validSignUpBody } from '../factories/sign-up.factory'
 
 export const test = base.extend<{
     authApi: AuthApi
     cartApi: CartApi
     usersApi: UsersApi
     productApi: CatalogueApi
-    createdUserIds: number[]
-    createUser: (overrides?: CreateUserBody) => Promise<CreateUserResponses[201]>
     northWindIdApi: NorthWindIdApi
 }>({
     authApi: async ({ request }, use) => {
@@ -31,26 +29,6 @@ export const test = base.extend<{
     productApi: async ({ request }, use) => {
         const productApi = new CatalogueApi(request)
         await use(productApi)
-    },
-    createdUserIds: async ({ request }, use) => {
-        const ids: number[] = []
-        await use(ids)
-        const testFixturesApi = new TestFixturesApi(request)
-        for (const id of ids) {
-            const response = await testFixturesApi.deleteUser(id)
-            expect([204, 404]).toContain(response.status())
-        }
-    },
-    createUser: async ({ request, createdUserIds }, use) => {
-        const testFixturesApi = new TestFixturesApi(request)
-        await use(async (overrides = {}) => {
-            const { email, password, firstName, lastName } = validSignUpBody()
-            const response = await testFixturesApi.createUser({ email, password, firstName, lastName, ...overrides })
-            expect(response.status(), await response.text()).toBe(201)
-            const user: CreateUserResponses[201] = await response.json()
-            createdUserIds.push(user.id)
-            return user
-        })
     },
     northWindIdApi: async ({ request }, use) => {
         const testFixturesApi = new TestFixturesApi(request)

@@ -1,4 +1,5 @@
-import { test as base, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test as base } from './user.fixture'
 import { CartPage } from '../pages/cart.page'
 import { ProductPage } from '../pages/product.page'
 import { MainPage } from '../pages/main.page'
