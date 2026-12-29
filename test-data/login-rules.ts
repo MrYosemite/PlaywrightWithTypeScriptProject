@@ -1,5 +1,9 @@
 import type { LoginBody } from '../api/auth.api'
 
+export const LOGIN_PAGE_PATH = '/shop/login'
+export const DEFAULT_LOGGED_IN_PATH = '/shop/account'
+export const CART_PATH = '/shop/cart'
+
 export type Credentials = Pick<LoginBody, 'email' | 'password'>
 
 export type ValidLoginEmailCase = {
@@ -47,15 +51,18 @@ export const INVALID_CREDENTIALS: InvalidCredentialsCase[] = [
     { reason: 'the email is not a valid email', changeCredentials: ({ password }) => ({ email: 'not-an-email', password }) },
 ]
 
+export const EMPTY_EMAIL_ERROR = 'Enter your email address.'
+export const EMPTY_PASSWORD_ERROR = 'Enter your password.'
+
 export const MISSING_CREDENTIALS_CODE = 'validation_failed'
 
 export const MISSING_CREDENTIALS: MissingCredentialsCase[] = [
-    { reason: 'the email is empty', changes: { email: '' }, error: 'Enter your email address.', fields: { email: 'Enter your email address.' } },
-    { reason: 'the email contains only spaces', changes: { email: '   ' }, error: 'Enter your email address.', fields: { email: 'Enter your email address.' } },
-    { reason: 'the email is missing', changes: { email: undefined }, error: 'Enter your email address.', fields: { email: 'Enter your email address.' } },
-    { reason: 'the password is empty', changes: { password: '' }, error: 'Enter your password.', fields: { password: 'Enter your password.' } },
-    { reason: 'the password is missing', changes: { password: undefined }, error: 'Enter your password.', fields: { password: 'Enter your password.' } },
-    { reason: 'the email and the password are missing', changes: { email: undefined, password: undefined }, error: 'Enter your email address.', fields: { email: 'Enter your email address.', password: 'Enter your password.' } },
+    { reason: 'the email is empty', changes: { email: '' }, error: EMPTY_EMAIL_ERROR, fields: { email: EMPTY_EMAIL_ERROR } },
+    { reason: 'the email contains only spaces', changes: { email: '   ' }, error: EMPTY_EMAIL_ERROR, fields: { email: EMPTY_EMAIL_ERROR } },
+    { reason: 'the email is missing', changes: { email: undefined }, error: EMPTY_EMAIL_ERROR, fields: { email: EMPTY_EMAIL_ERROR } },
+    { reason: 'the password is empty', changes: { password: '' }, error: EMPTY_PASSWORD_ERROR, fields: { password: EMPTY_PASSWORD_ERROR } },
+    { reason: 'the password is missing', changes: { password: undefined }, error: EMPTY_PASSWORD_ERROR, fields: { password: EMPTY_PASSWORD_ERROR } },
+    { reason: 'the email and the password are missing', changes: { email: undefined, password: undefined }, error: EMPTY_EMAIL_ERROR, fields: { email: EMPTY_EMAIL_ERROR, password: EMPTY_PASSWORD_ERROR } },
 ]
 
 export const ACCOUNT_LOCKOUT = {
