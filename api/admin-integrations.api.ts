@@ -37,12 +37,12 @@ type ApiKey = {
     lastUsedAt: string | null
     revokedAt: string | null
     createdBy: number | null
-    status: "active" | "expired" | "revoked"
+    status: 'active' | 'expired' | 'revoked'
 }
 type CsvImport = {
     id: string
-    kind: "inventory" | "products"
-    mode: "create" | "update" | "upsert"
+    kind: 'inventory' | 'products'
+    mode: 'create' | 'update' | 'upsert'
     dryRun: boolean
     status: string
     progress: number
@@ -68,7 +68,6 @@ type WebhookDelivery = {
     nextAttemptAt: string | null
     duplicate: boolean
 }
-
 
 type ListWebhooksOperation = `GET ${typeof ADMIN_WEBHOOKS_PATH}`
 export type ListWebhooksResponses = Omit<JsonResponses<'v1', ListWebhooksOperation>, 200> & { 200: Webhook[] }

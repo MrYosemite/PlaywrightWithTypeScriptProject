@@ -31,11 +31,11 @@ type AnalyticsEvent = {
 export type Experiment = { key: string; variants: string[]; split: number[]; enabled: boolean; description: string }
 
 type ListLogsOperation = `GET ${typeof TEST_LOGS_PATH}`
-export type ListLogsParams = Omit<StreamLogsParams, "ms">
+export type ListLogsParams = Omit<StreamLogsParams, 'ms'>
 export type ListLogsResponses = Omit<JsonResponses<'test', ListLogsOperation>, 200> & { 200: ({ time: string; level: string; msg: string } & Record<string, unknown>)[] }
 
 type StreamLogsOperation = `GET ${typeof TEST_LOGS_STREAM_PATH}`
-export type StreamLogsParams = { requestId?: string; traceId?: string; level?: "debug" | "info" | "warn" | "error"; path?: string; since?: string; limit?: number; ms?: number }
+export type StreamLogsParams = { requestId?: string; traceId?: string; level?: 'debug' | 'info' | 'warn' | 'error'; path?: string; since?: string; limit?: number; ms?: number }
 export type StreamLogsResponses = Omit<JsonResponses<'test', StreamLogsOperation>, 200> & { 200: never }
 
 type ListClientErrorsOperation = `GET ${typeof TEST_CLIENT_ERRORS_PATH}`

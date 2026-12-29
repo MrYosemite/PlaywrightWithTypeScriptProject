@@ -1,5 +1,5 @@
-import { Page, Locator } from "@playwright/test";
-import { MainPage } from "./main.page";
+import { Locator } from '@playwright/test'
+import { MainPage } from './main.page'
 
 export class ProductsPage extends MainPage {
 
@@ -76,7 +76,7 @@ export class ProductsPage extends MainPage {
         return this.page.locator('#filter-max-price')
     }
 
-    filterInStockCheckBox(): Locator {
+    filterInStockCheckbox(): Locator {
         return this.page.locator('#filter-in-stock')
     }
 

@@ -34,10 +34,10 @@ export class TestDataApi {
         return this.request.get(TEST_DATA_PATH)
     }
 
-    getCollection(collection: string, params?: GetCollectionParams, format: "json" | "csv" = "json"): Promise<APIResponse> {
+    getCollection(collection: string, params?: GetCollectionParams, format: 'json' | 'csv' = 'json'): Promise<APIResponse> {
         const query = new URLSearchParams()
-        for (const filter of params?.filter ?? []) query.append("filter", filter)
-        if (params?.fields !== undefined) query.set("fields", params.fields)
-        return this.request.get(TEST_DATA_COLLECTION_PATH.replace('{collection}', encodeURIComponent(collection)), { params: query, headers: { Accept: format === "csv" ? "text/csv" : "application/json" } })
+        for (const filter of params?.filter ?? []) query.append('filter', filter)
+        if (params?.fields !== undefined) query.set('fields', params.fields)
+        return this.request.get(TEST_DATA_COLLECTION_PATH.replace('{collection}', encodeURIComponent(collection)), { params: query, headers: { Accept: format === 'csv' ? 'text/csv' : 'application/json' } })
     }
 }

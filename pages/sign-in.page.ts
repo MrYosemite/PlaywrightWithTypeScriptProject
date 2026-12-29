@@ -1,6 +1,6 @@
-import { Page, Locator } from '@playwright/test'
+import { Locator } from '@playwright/test'
 import { MainPage } from './main.page'
-import { LoginBody } from '../api/auth.api'
+import type { LoginBody } from '../api/auth.api'
 
 export class SignInPage extends MainPage {
 
@@ -20,7 +20,7 @@ export class SignInPage extends MainPage {
         return this.page.locator('#toggle-password')
     }
 
-    keepMeSignedInCheckBox(): Locator {
+    keepMeSignedInCheckbox(): Locator {
         return this.page.locator('#remember')
     }
 
@@ -87,6 +87,6 @@ export class SignInPage extends MainPage {
     async fillForm(user: LoginBody): Promise<void> {
         await this.emailInput().fill(user.email)
         await this.passwordInput().fill(user.password)
-        await this.keepMeSignedInCheckBox().setChecked(Boolean(user.remember))
+        await this.keepMeSignedInCheckbox().setChecked(Boolean(user.remember))
     }
 }

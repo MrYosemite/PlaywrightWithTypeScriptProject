@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import { Locator } from '@playwright/test'
 
 export class ProductPageItem {
 
@@ -11,14 +11,16 @@ export class ProductPageItem {
     price(): Locator {
         return this.row.getByTestId('product-price')
     }
+
     quickAddButton(): Locator {
         return this.row.getByTestId('card-quick-add')
     }
+
     rating(): Locator {
         return this.row.getByTestId('product-rating')
     }
 
-    isInStock(): Locator {
+    stockBadge(): Locator {
         return this.row.getByTestId('stock-badge')
     }
 

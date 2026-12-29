@@ -1,6 +1,11 @@
 # ShopLab Playwright tests
 
-A Playwright and TypeScript test project for the [ShopLab storefront and REST APIs](https://github.com/MrYosemite/ShopLab). The current suite covers storefront smoke checks, cart workflows, and API checks for accounts, catalogue products, and the cart.
+[![Tests](https://github.com/MrYosemite/PlaywrightWithTypeScriptProject/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MrYosemite/PlaywrightWithTypeScriptProject/actions/workflows/tests.yml?query=branch%3Amain)
+
+A Playwright and TypeScript test project for the [ShopLab storefront and REST APIs](https://github.com/MrYosemite/ShopLab). The suite focuses on sign-up and login, tested at two levels:
+
+- **API tests** cover the rules in detail: valid and invalid names, emails and passwords, missing fields, account lockout, and disabled or unverified accounts.
+- **UI tests** cover what the shopper sees: the forms, successful sign-up and login, and the main error messages. They run in Chromium, Firefox, and WebKit.
 
 ## Local setup
 
@@ -25,15 +30,58 @@ The tests default to `http://localhost:3000`. Set `SHOPLAB_BASE_URL` in your env
 
 | Task | Command |
 | --- | --- |
-| Run all ShopLab tests | `npx playwright test` |
-| Run the UI suite | `npx playwright test tests/ui` |
-| Run the API suite once | `npx playwright test --project=api` |
-| Run a single spec | `npx playwright test tests/ui/cart.spec.ts --project=chromium` |
-| Check TypeScript | `npx tsc --noEmit` |
+| Run all ShopLab tests | `npm test` |
+| Run the UI suite | `npm run test:ui` |
+| Run the API suite | `npm run test:api` |
+| Run the smoke tests | `npm run test:smoke` |
+| Run a single spec | `npx playwright test tests/ui/login.ui.spec.ts --project=chromium` |
+| Run the tests with one tag | `npx playwright test --grep @login` |
+| Check TypeScript | `npm run type-check` |
 | List discovered tests | `npx playwright test --list` |
-| Open the HTML report | `npx playwright show-report` |
+| Open the HTML report | `npm run report` |
 
-The API specs use Playwright's request fixture. The command above selects one project so the same HTTP checks only run once.
+The API specs use Playwright's request fixture and have their own project, so each HTTP check runs once, without a browser.
+
+### Tags
+
+| Tag | Tests |
+| --- | --- |
+| `@smoke` | The few most important tests, for a quick check that sign-up and login work |
+| `@sign-up` | All sign-up tests, API and UI |
+| `@login` | All login tests, API and UI |
+
+Tags work together with projects. For example, `npx playwright test --grep @login --project=api` runs only the login API tests.
+
+## Design choices
+
+- **Rules in the API tests, messages in the UI tests.** API tests are fast, so the sign-up and login rules are checked in detail there. UI tests are slower, so they only check what the shopper sees.
+- **Tests that could block an account create their own user.** Wrong passwords lock a ShopLab account, so these tests never use a shared one. The `createUser` fixture creates the user and deletes it after the test.
+- **Expected values live in one place.** The sign-up and login rules, error messages, and limits are in `test-data/`, and the API and UI tests share them.
+- **Similar cases share one test.** Rules such as password length or a missing field are lists of cases, and each case runs as its own test with its own name.
+- **UI tests run in three browsers, API tests run once.** API tests don't use a browser, so repeating them for each one would add time and find nothing new.
+
+## Not covered yet
+
+- Login with a second step (MFA), a passkey, or an email link
+- Password reset and signing out
+- Failed sign-up through Northwind, ShopLab's partner login
+- Limits on too many requests
+- Products, the cart, checkout, orders, and the admin pages
+- Mobile screen sizes
+
+The project already has page objects and API clients for some of these areas, ready for future tests.
+
+## Continuous integration
+
+Every push starts a [GitHub Actions workflow](.github/workflows/tests.yml) with three separate jobs:
+
+| Job | What it does |
+| --- | --- |
+| `type-check` | Checks the TypeScript code |
+| `api-tests` | Starts ShopLab and runs the API tests |
+| `ui-tests` | Starts ShopLab and runs the UI tests in all three browsers |
+
+The API and UI jobs each save a Playwright HTML report, which can be downloaded from the workflow run for 7 days.
 
 ## Project layout
 
@@ -47,6 +95,13 @@ The API specs use Playwright's request fixture. The command above selects one pr
 | `components/` | Row and card objects scoped to a locator |
 | `api/` | API clients and hand-written type helpers |
 | `api/generated/` | Generated ShopLab API contracts |
-| `test-data/` | Seeded accounts, product references, and form selections |
+| `factories/` | Functions that build valid login and sign-up data, which each test can change |
+| `helpers/` | Small date functions |
+| `test-data/` | Sign-up and login rules, seeded accounts, product references, and form selections |
+| `.github/workflows/` | Continuous integration workflow |
 
 UI specs import `test` and `expect` from `fixtures/ui.fixture.ts`. Each page fixture wraps the same Playwright page for that test, so navigation through one page object is visible to the others. The `cartPageWithMouse` fixture seeds the cart through the page's request context before opening the cart. API specs use `fixtures/api.fixture.ts` to access clients through Playwright's request fixture.
+
+## Licence
+
+This project is available under the [MIT licence](LICENSE).

@@ -10,7 +10,7 @@ export const PRODUCTS_SORT_BY = {
 
 export const PRODUCTS_COLOUR = {
     Beige: 'Beige',
-    Black: '',
+    Black: 'Black',
     Blue: 'Blue',
     Green: 'Green',
     Grey: 'Grey',
@@ -48,7 +48,9 @@ export const ACCOUNT_MENU_SELECTIONS = {
 export const ORDERS_STATUSES = {
     allStatuses: 'All statuses',
     waitingForPayment: 'Waiting for payment',
-    placed: 'Place',
+    placed: 'Placed',
+    paid: 'Paid',
+    packed: 'Packed',
     shipped: 'Shipped',
     delivered: 'Delivered',
     cancelled: 'Cancelled',

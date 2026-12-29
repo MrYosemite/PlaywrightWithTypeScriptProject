@@ -67,11 +67,11 @@ export type StreamOrdersParams = { once?: 0 | 1 }
 export type StreamOrdersResponses = Omit<JsonResponses<'v1', StreamOrdersOperation>, 200> & { 200: never }
 
 type ListFulfilmentOperation = `GET ${typeof ADMIN_FULFILMENT_PATH}`
-export type ListFulfilmentResponses = Omit<JsonResponses<'v1', ListFulfilmentOperation>, 200> & { 200: Record<FulfilmentCard["column"], FulfilmentCard[]> }
+export type ListFulfilmentResponses = Omit<JsonResponses<'v1', ListFulfilmentOperation>, 200> & { 200: Record<FulfilmentCard['column'], FulfilmentCard[]> }
 
 type MoveFulfilmentOperation = `POST ${typeof ADMIN_FULFILMENT_ID_MOVE_PATH}`
-export type MoveFulfilmentBody = { column: "to-pick" | "packing" | "shipped"; tracking?: string; position?: number }
-export type MoveFulfilmentResponses = Omit<JsonResponses<'v1', MoveFulfilmentOperation>, 200> & { 200: { id: number; status: "PAID" | "PACKED" | "SHIPPED"; column: MoveFulfilmentBody["column"]; tracking: string | null } }
+export type MoveFulfilmentBody = { column: 'to-pick' | 'packing' | 'shipped'; tracking?: string; position?: number }
+export type MoveFulfilmentResponses = Omit<JsonResponses<'v1', MoveFulfilmentOperation>, 200> & { 200: { id: number; status: 'PAID' | 'PACKED' | 'SHIPPED'; column: MoveFulfilmentBody['column']; tracking: string | null } }
 
 export class AdminOrdersApi {
     constructor(private readonly request: APIRequestContext) {}

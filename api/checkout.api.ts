@@ -19,8 +19,8 @@ const PAYMENTS_AUTHORISE_PATH = '/api/payments/authorise'
 const PAYMENTS_CURRENT_PATH = '/api/payments/current'
 
 type AuthorisedPayment = {
-    status: "authorised"
-    method: "card" | "pay_later"
+    status: 'authorised'
+    method: 'card' | 'pay_later'
     brand: string | null
     last4: string | null
     intentId: string | null
@@ -83,7 +83,7 @@ export type SetDeliveryBody = JsonRequest<'v1', SetDeliveryOperation>
 export type SetDeliveryResponses = JsonResponses<'v1', SetDeliveryOperation>
 
 type AuthorisePaymentOperation = `POST ${typeof PAYMENTS_AUTHORISE_PATH}`
-export type AuthorisePaymentBody = { paymentMethod: "pay_later" } | { savedCardId: string; cvc: string } | { paymentToken: string }
+export type AuthorisePaymentBody = { paymentMethod: 'pay_later' } | { savedCardId: string; cvc: string } | { paymentToken: string }
 export type AuthorisePaymentResponses = Omit<JsonResponses<'v1', AuthorisePaymentOperation>, 200> & {
     200: AuthorisedPayment
     202: { status: 'requires_action'; intentId: string; challengeUrl: string }

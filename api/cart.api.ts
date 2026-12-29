@@ -41,8 +41,8 @@ export type SetGiftOptionsResponses = JsonResponses<'v1', SetGiftOptionsOperatio
 export type AddCartItemRequest = AddItemBody
 export type AddCartItemResponse = AddItemResponses[201]
 export type CartItemsResponse = GetItemsResponses[200]
-export type AddCartItemResponseCartItem = AddCartItemResponse["items"][number]
-export type CartItem = CartItemsResponse["items"][number]
+export type AddCartItemResponseCartItem = AddCartItemResponse['items'][number]
+export type CartItem = CartItemsResponse['items'][number]
 
 export class CartApi {
     constructor(private readonly request: APIRequestContext) {}

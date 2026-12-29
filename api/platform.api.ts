@@ -20,7 +20,7 @@ type GetFaqOperation = `GET ${typeof FAQ_PATH}`
 export type GetFaqResponses = JsonResponses<'v1', GetFaqOperation>
 
 type GetVersionsOperation = `GET ${typeof VERSIONS_PATH}`
-export type GetVersionsResponses = Omit<JsonResponses<'v1', GetVersionsOperation>, 200> & { 200: { version: "v1" | "v2"; status: "deprecated" | "current"; sunset: string | null; basePath: string; document: string; mediaType?: string }[] }
+export type GetVersionsResponses = Omit<JsonResponses<'v1', GetVersionsOperation>, 200> & { 200: { version: 'v1' | 'v2'; status: 'deprecated' | 'current'; sunset: string | null; basePath: string; document: string; mediaType?: string }[] }
 
 type GetOpenApiV1JsonOperation = `GET ${typeof V1_OPENAPI_JSON_PATH}`
 export type GetOpenApiV1JsonResponses = JsonResponses<'v1', GetOpenApiV1JsonOperation>
@@ -38,7 +38,7 @@ type GetOpenApiYamlOperation = `GET ${typeof OPENAPI_YAML_PATH}`
 export type GetOpenApiYamlResponses = Omit<JsonResponses<'v1', GetOpenApiYamlOperation>, 200> & { 200: never }
 
 type ListSchemasOperation = `GET ${typeof SCHEMAS_PATH}`
-export type ListSchemasResponses = Omit<JsonResponses<'v1', ListSchemasOperation>, 200> & { 200: { version: "v1" | "v2"; name: string; url: string }[] }
+export type ListSchemasResponses = Omit<JsonResponses<'v1', ListSchemasOperation>, 200> & { 200: { version: 'v1' | 'v2'; name: string; url: string }[] }
 
 type GetSchemaOperation = `GET ${typeof SCHEMAS_VERSION_FILE_PATH}`
 export type GetSchemaResponses = JsonResponses<'v1', GetSchemaOperation>

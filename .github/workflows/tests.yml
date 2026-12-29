@@ -49,7 +49,7 @@ jobs:
                   name: api-report
                   path: playwright-report/
                   retention-days: 7
-    
+
     ui-tests:
         runs-on: ubuntu-latest
         steps:

@@ -3,7 +3,7 @@ import { test, expect } from '../../fixtures/ui.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, CART_PATH, DEFAULT_LOGGED_IN_PATH, EMPTY_EMAIL_ERROR, EMPTY_PASSWORD_ERROR, INVALID_CREDENTIALS_ERROR, LOGIN_PAGE_PATH, WRONG_PASSWORD } from '../../test-data/login-rules'
 
-test.describe('Login page', () => {
+test.describe('Login page', { tag: '@login' }, () => {
 
     test.beforeEach(async ({ signInPage }) => {
         await signInPage.open()
@@ -14,7 +14,7 @@ test.describe('Login page', () => {
         await expect(signInPage.emailInput()).toBeVisible()
         await expect(signInPage.passwordInput()).toBeVisible()
         await expect(signInPage.passwordVisibilityToggle()).toBeVisible()
-        await expect(signInPage.keepMeSignedInCheckBox()).toBeVisible()
+        await expect(signInPage.keepMeSignedInCheckbox()).toBeVisible()
         await expect(signInPage.signInButton()).toBeVisible()
         await expect(signInPage.continueWithNorthwindButton()).toBeVisible()
         await expect(signInPage.emailMeSignInLinkButton()).toBeVisible()
@@ -25,11 +25,11 @@ test.describe('Login page', () => {
 
     test('keep me signed in is not ticked by default', async ({ signInPage }) => {
 
-        await expect(signInPage.keepMeSignedInCheckBox()).not.toBeChecked()
+        await expect(signInPage.keepMeSignedInCheckbox()).not.toBeChecked()
     })
 })
 
-test.describe('Successful login', () => {
+test.describe('Successful login', { tag: '@login' }, () => {
 
     test('shopper can sign in with a valid email and password', { tag: '@smoke' }, async ({ page, signInPage }) => {
 
@@ -57,7 +57,7 @@ test.describe('Successful login', () => {
     })
 })
 
-test.describe('Unsuccessful login', () => {
+test.describe('Unsuccessful login', { tag: '@login' }, () => {
 
     test('shopper cannot sign in with a valid email and invalid password', async ({ page, signInPage, createUser }) => {
 
@@ -104,10 +104,10 @@ test.describe('Unsuccessful login', () => {
         await expect(signInPage.loginError()).toHaveText(ACCOUNT_LOCKOUT.error)
         await expect(page).toHaveURL(LOGIN_PAGE_PATH)
     })
-    
+
     for (const { accountStatus, error } of BLOCKED_ACCOUNTS) {
         test(`shopper cannot sign in when the account is ${accountStatus}`, async ({ page, signInPage, createUser }) => {
-            
+
             const { email, password } = await createUser({ status: accountStatus })
             await signInPage.open()
             await signInPage.fillForm({ email, password })

@@ -31,8 +31,8 @@ type GetHumanCheckOperation = `GET ${typeof SUPPORT_HUMAN_CHECK_PATH}`
 export type GetHumanCheckResponses = Omit<JsonResponses<'v1', GetHumanCheckOperation>, 200> & { 200: { level: string; bypassed: boolean; tiles: { index: number; label: string }[] | null } }
 
 type SubmitHumanCheckOperation = `POST ${typeof SUPPORT_HUMAN_CHECK_PATH}`
-export type SubmitHumanCheckBody = { kind: "checkbox"; checked: boolean; durationMs: number } | { kind: "tiles"; selected: number[] } | { kind: "slider"; position: number }
-export type SubmitHumanCheckResponses = Omit<JsonResponses<'v1', SubmitHumanCheckOperation>, 200> & { 201: { token: string; kind: SubmitHumanCheckBody["kind"]; bypassed: boolean } }
+export type SubmitHumanCheckBody = { kind: 'checkbox'; checked: boolean; durationMs: number } | { kind: 'tiles'; selected: number[] } | { kind: 'slider'; position: number }
+export type SubmitHumanCheckResponses = Omit<JsonResponses<'v1', SubmitHumanCheckOperation>, 200> & { 201: { token: string; kind: SubmitHumanCheckBody['kind']; bypassed: boolean } }
 
 export class SupportApi {
     constructor(private readonly request: APIRequestContext) {}

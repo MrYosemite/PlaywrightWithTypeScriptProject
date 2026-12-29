@@ -1,5 +1,5 @@
-import type { ContinueWithNorthWindResponses, GetMyProfileResponses, SignUpResponses } from '../../api/auth.api'
-import { northWindAuthorizeParams, validSignUpBody } from '../../factories/sign-up.factory'
+import type { ContinueWithNorthwindResponses, GetMyProfileResponses, SignUpResponses } from '../../api/auth.api'
+import { northwindAuthorizeParams, validSignUpBody } from '../../factories/sign-up.factory'
 import { expect, test } from '../../fixtures/api.fixture'
 import { NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT } from '../../test-data/accounts'
 import { HTTP_STATUS } from '../../test-data/http-status'
@@ -20,8 +20,7 @@ import {
     VALID_PASSWORDS,
 } from '../../test-data/sign-up-rules'
 
-
-test.describe('Successful sign up', () => {
+test.describe('Successful sign up', { tag: '@sign-up' }, () => {
 
     test('new shopper can sign up with valid details', { tag: '@smoke' }, async ({ authApi, createdUserIds }) => {
 
@@ -54,34 +53,34 @@ test.describe('Successful sign up', () => {
         expect(signedInUserResponseBody.user.id).toBe(user.id)
     })
 
-    test('new shopper can sign up with a NorthWind account', { tag: '@smoke' }, async ({ authApi, northWindIdApi, createdUserIds }) => {
+    test('new shopper can sign up with a Northwind account', { tag: '@smoke' }, async ({ authApi, northwindIdApi, createdUserIds }) => {
 
-        const params = northWindAuthorizeParams()
-        const signInResponse = await northWindIdApi.signIn({
+        const params = northwindAuthorizeParams()
+        const signInResponse = await northwindIdApi.signIn({
             ...params,
             email: NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.email,
             password: NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.password
         })
         expect(signInResponse.status(), await signInResponse.text()).toBe(HTTP_STATUS.seeOther)
 
-        const consentResponse = await northWindIdApi.answerConsent({ ...params, decision: 'allow' })
+        const consentResponse = await northwindIdApi.answerConsent({ ...params, decision: 'allow' })
         expect(consentResponse.status(), await consentResponse.text()).toBe(HTTP_STATUS.seeOther)
         const location = consentResponse.headers()['location']
         const code = new URL(location).searchParams.get('code')
         if (!code) {
-            throw new Error(`NorthWind returned no code: ${location}`)
+            throw new Error(`Northwind returned no code: ${location}`)
         }
 
-        const continueWithNorthWindIdResponse = await authApi.continueWithNorthWindId({ code, state: params.state })
-        expect(continueWithNorthWindIdResponse.status(), await continueWithNorthWindIdResponse.text()).toBe(HTTP_STATUS.ok)
+        const continueWithNorthwindIdResponse = await authApi.continueWithNorthwindId({ code, state: params.state })
+        expect(continueWithNorthwindIdResponse.status(), await continueWithNorthwindIdResponse.text()).toBe(HTTP_STATUS.ok)
 
-        const continueWithNorthWindResponseBody: ContinueWithNorthWindResponses[200] = await continueWithNorthWindIdResponse.json()
-        createdUserIds.push(continueWithNorthWindResponseBody.user.id)
-        expect(typeof continueWithNorthWindResponseBody.user.id).toBe(NEW_NORTHWIND_USER.idType)
-        expect(continueWithNorthWindResponseBody.user.name).toBe(NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.firstName)
-        expect(continueWithNorthWindResponseBody.user.email).toBe(NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.email)
-        expect(continueWithNorthWindResponseBody.created).toBe(NEW_NORTHWIND_USER.created)
-        expect(continueWithNorthWindResponseBody.provider).toBe(NEW_NORTHWIND_USER.provider)
+        const continueWithNorthwindResponseBody: ContinueWithNorthwindResponses[200] = await continueWithNorthwindIdResponse.json()
+        createdUserIds.push(continueWithNorthwindResponseBody.user.id)
+        expect(typeof continueWithNorthwindResponseBody.user.id).toBe(NEW_NORTHWIND_USER.idType)
+        expect(continueWithNorthwindResponseBody.user.name).toBe(NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.firstName)
+        expect(continueWithNorthwindResponseBody.user.email).toBe(NORTHWIND_USER_WITHOUT_SHOPLAB_ACCOUNT.email)
+        expect(continueWithNorthwindResponseBody.created).toBe(NEW_NORTHWIND_USER.created)
+        expect(continueWithNorthwindResponseBody.provider).toBe(NEW_NORTHWIND_USER.provider)
     })
 
     for (const { reason, password } of VALID_PASSWORDS) {
@@ -127,7 +126,7 @@ test.describe('Successful sign up', () => {
     }
 })
 
-test.describe('Unsuccessful sign up', () => {
+test.describe('Unsuccessful sign up', { tag: '@sign-up' }, () => {
     test('shopper cannot sign up with an email that is already registered', async ({ authApi, createdUserIds }) => {
 
         const requestBody = validSignUpBody()

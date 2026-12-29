@@ -101,9 +101,11 @@ export const INVALID_EMAILS: InvalidEmailCase[] = [
     { reason: 'is more than 254 characters', email: 'a'.repeat(242) + '@example.test', error: 'Enter a valid email address.', code: 'validation_failed', rules: [] },
 ]
 
+export const TERMS_NOT_ACCEPTED_ERROR = 'You must accept the terms and conditions.'
+
 export const TERMS_NOT_ACCEPTED = [
-    { reason: 'are missing', acceptTerms: undefined, error: 'You must accept the terms and conditions.', code: 'validation_failed', rules: [] },
-    { reason: 'are not accepted', acceptTerms: false as true, error: 'You must accept the terms and conditions.', code: 'validation_failed', rules: [] },
+    { reason: 'are missing', acceptTerms: undefined, error: TERMS_NOT_ACCEPTED_ERROR, code: 'validation_failed', rules: [] },
+    { reason: 'are not accepted', acceptTerms: false as true, error: TERMS_NOT_ACCEPTED_ERROR, code: 'validation_failed', rules: [] },
 ]
 
 export const MISSING_FIELDS = [

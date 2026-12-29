@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import { Locator } from '@playwright/test'
 import { AccountPage } from './account.page'
 
 export class AccountProfilePage extends AccountPage {

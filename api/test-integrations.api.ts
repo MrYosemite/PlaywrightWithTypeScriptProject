@@ -26,7 +26,7 @@ type GetPaymentProviderOperation = `GET ${typeof TEST_PAYMENTS_PROVIDER_PATH}`
 export type GetPaymentProviderResponses = JsonResponses<'test', GetPaymentProviderOperation>
 
 type SettlePaymentOperation = `POST ${typeof TEST_PAYMENTS_ID_SETTLE_PATH}`
-export type SettlePaymentBody = { outcome?: "succeeded" | "failed" }
+export type SettlePaymentBody = { outcome?: 'succeeded' | 'failed' }
 export type SettlePaymentResponses = Omit<JsonResponses<'test', SettlePaymentOperation>, 200> & { 200: SettledPayment }
 
 type ListProviderStatesOperation = `GET ${typeof TEST_PROVIDER_STATES_PATH}`
