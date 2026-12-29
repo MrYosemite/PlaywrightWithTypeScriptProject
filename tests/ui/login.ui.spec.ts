@@ -1,7 +1,7 @@
 import { validLoginBody } from '../../factories/login.factory'
 import { test, expect } from '../../fixtures/ui.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
-import { ACCOUNT_LOCKOUT, CART_PATH, DEFAULT_LOGGED_IN_PATH, EMPTY_EMAIL_ERROR, EMPTY_PASSWORD_ERROR, INVALID_CREDENTIALS_ERROR, LOGIN_PAGE_PATH, WRONG_PASSWORD } from '../../test-data/login-rules'
+import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, CART_PATH, DEFAULT_LOGGED_IN_PATH, EMPTY_EMAIL_ERROR, EMPTY_PASSWORD_ERROR, INVALID_CREDENTIALS_ERROR, LOGIN_PAGE_PATH, WRONG_PASSWORD } from '../../test-data/login-rules'
 
 test.describe('Login page', () => {
 
@@ -104,4 +104,17 @@ test.describe('Unsuccessful login', () => {
         await expect(signInPage.loginError()).toHaveText(ACCOUNT_LOCKOUT.error)
         await expect(page).toHaveURL(LOGIN_PAGE_PATH)
     })
+    
+    for (const { accountStatus, error } of BLOCKED_ACCOUNTS) {
+        test(`shopper cannot sign in when the account is ${accountStatus}`, async ({ page, signInPage, createUser }) => {
+            
+            const { email, password } = await createUser({ status: accountStatus })
+            await signInPage.open()
+            await signInPage.fillForm({ email, password })
+            await signInPage.signInButton().click()
+            await expect(signInPage.loginError()).toBeVisible()
+            await expect(signInPage.loginError()).toContainText(error)
+            await expect(page).toHaveURL(LOGIN_PAGE_PATH)
+        })
+    }
 })
