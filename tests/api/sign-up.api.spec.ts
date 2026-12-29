@@ -20,7 +20,6 @@ import {
     VALID_PASSWORDS,
 } from '../../test-data/sign-up-rules'
 
-
 test.describe('Successful sign up', () => {
 
     test('new shopper can sign up with valid details', { tag: '@smoke' }, async ({ authApi, createdUserIds }) => {

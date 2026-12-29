@@ -1,8 +1,8 @@
-import { Locator } from "@playwright/test"
-import { MainPage } from "../main.page"
+import { Locator } from '@playwright/test'
+import { MainPage } from '../main.page'
 
 export abstract class AccountPage extends MainPage {
-    
+
     accountNavigation(): Locator {
         return this.page.getByRole('navigation', { name: 'Account', exact: true })
     }

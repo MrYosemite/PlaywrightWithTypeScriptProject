@@ -25,11 +25,11 @@ export class TelemetryApi {
         return this.request.get(EXPERIMENTS_PATH)
     }
 
-    recordEvent(body: RecordEventBody, encoding: "json" | "text" = "json"): Promise<APIResponse> {
+    recordEvent(body: RecordEventBody, encoding: 'json' | 'text' = 'json'): Promise<APIResponse> {
         return this.request.post(EVENTS_PATH, { ...(encoding === 'text' ? { data: JSON.stringify(body), headers: { 'Content-Type': 'text/plain' } } : { data: body }) })
     }
 
-    reportClientError(body: ReportClientErrorBody, encoding: "json" | "text" = "json"): Promise<APIResponse> {
+    reportClientError(body: ReportClientErrorBody, encoding: 'json' | 'text' = 'json'): Promise<APIResponse> {
         return this.request.post(CLIENT_ERRORS_PATH, { ...(encoding === 'text' ? { data: JSON.stringify(body), headers: { 'Content-Type': 'text/plain' } } : { data: body }) })
     }
 }

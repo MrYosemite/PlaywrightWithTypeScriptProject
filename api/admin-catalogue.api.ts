@@ -23,7 +23,7 @@ type ModerationItem = {
     reason?: string | null
 }
 
-type Promotion = Omit<CreatePromotionResponses[201], "status"> & { status: "active" | "scheduled" | "ended" }
+type Promotion = Omit<CreatePromotionResponses[201], 'status'> & { status: 'active' | 'scheduled' | 'ended' }
 
 type ListProductsOperation = `GET ${typeof ADMIN_PRODUCTS_PATH}`
 export type ListProductsParams = QueryParams<'v1', ListProductsOperation>
@@ -61,7 +61,7 @@ type ListModerationItemsOperation = `GET ${typeof ADMIN_MODERATION_PATH}`
 export type ListModerationItemsResponses = Omit<JsonResponses<'v1', ListModerationItemsOperation>, 200> & { 200: ModerationItem[] }
 
 type ModerateItemOperation = `POST ${typeof ADMIN_MODERATION_ID_PATH}`
-export type ModerateItemBody = { decision: "approve"; reason?: string } | { decision: "reject"; reason: string }
+export type ModerateItemBody = { decision: 'approve'; reason?: string } | { decision: 'reject'; reason: string }
 export type ModerateItemResponses = Omit<JsonResponses<'v1', ModerateItemOperation>, 200> & { 200: ModerationItem }
 
 type ListPromotionsOperation = `GET ${typeof ADMIN_PROMOTIONS_PATH}`
@@ -69,7 +69,7 @@ export type ListPromotionsResponses = Omit<JsonResponses<'v1', ListPromotionsOpe
 
 type CreatePromotionOperation = `POST ${typeof ADMIN_PROMOTIONS_PATH}`
 export type CreatePromotionBody = { code: string; percent: number; startsAt: string; endsAt: string; name?: string; timeZone?: string; banner?: string }
-export type CreatePromotionResponses = Omit<JsonResponses<'v1', CreatePromotionOperation>, 200> & { 201: { id: number; name: string; code: string; percent: number; startsAt: string; endsAt: string; timeZone: string; banner: string; status: "scheduled" | "active" } }
+export type CreatePromotionResponses = Omit<JsonResponses<'v1', CreatePromotionOperation>, 200> & { 201: { id: number; name: string; code: string; percent: number; startsAt: string; endsAt: string; timeZone: string; banner: string; status: 'scheduled' | 'active' } }
 
 export class AdminCatalogueApi {
     constructor(private readonly request: APIRequestContext) {}

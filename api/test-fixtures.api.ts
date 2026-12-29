@@ -38,11 +38,10 @@ type TestNamespace = {
 }
 type TestUserRole = 'customer' | 'support' | 'catalogue_manager' | 'finance' | 'admin'
 type TestUser = Omit<PublicV1.Schemas['User'], 'role'> & { role: TestUserRole; namespace: string | null }
-type TestSessionCookie = { name: "sid"; value: string; path: "/"; httpOnly: true; sameSite: "Lax"; maxAge?: number }
+type TestSessionCookie = { name: 'sid'; value: string; path: '/'; httpOnly: true; sameSite: 'Lax'; maxAge?: number }
 type EnrolledTestMfa =
-    | { method: "totp"; secret: string; otpauthUrl: string; recoveryCodes: string[] }
-    | { method: "sms"; phone: string; recoveryCodes: string[] }
-
+    | { method: 'totp'; secret: string; otpauthUrl: string; recoveryCodes: string[] }
+    | { method: 'sms'; phone: string; recoveryCodes: string[] }
 
 type GetVersionOperation = `GET ${typeof VERSION_PATH}`
 export type GetVersionResponses = JsonResponses<'test', GetVersionOperation>
@@ -77,10 +76,10 @@ type DeleteNamespaceOperation = `DELETE ${typeof TEST_NAMESPACES_ID_PATH}`
 export type DeleteNamespaceResponses = JsonResponses<'test', DeleteNamespaceOperation>
 
 type SetNamespaceCookieOperation = `POST ${typeof TEST_NAMESPACES_ID_COOKIE_PATH}`
-export type SetNamespaceCookieResponses = Omit<JsonResponses<'test', SetNamespaceCookieOperation>, 200> & { 200: { name: "sl_ns"; value: string; path: "/"; httpOnly: false; sameSite: "Lax" } }
+export type SetNamespaceCookieResponses = Omit<JsonResponses<'test', SetNamespaceCookieOperation>, 200> & { 200: { name: 'sl_ns'; value: string; path: '/'; httpOnly: false; sameSite: 'Lax' } }
 
 type CreateUserOperation = `POST ${typeof TEST_USERS_PATH}`
-export type CreateUserBody = { email?: string; role?: TestUserRole; status?: "active" | "locked" | "disabled" | "unverified"; password?: string; mfa?: "totp" | "sms"; phone?: string; firstName?: string; lastName?: string; displayName?: string; verified?: boolean; withAddress?: boolean | { line1?: string; city?: string; postalCode?: string; country?: string }; withWishlist?: number[]; withOrders?: (Partial<Pick<CreateOrderBody, "status" | "items" | "country">>)[] }
+export type CreateUserBody = { email?: string; role?: TestUserRole; status?: 'active' | 'locked' | 'disabled' | 'unverified'; password?: string; mfa?: 'totp' | 'sms'; phone?: string; firstName?: string; lastName?: string; displayName?: string; verified?: boolean; withAddress?: boolean | { line1?: string; city?: string; postalCode?: string; country?: string }; withWishlist?: number[]; withOrders?: (Partial<Pick<CreateOrderBody, 'status' | 'items' | 'country'>>)[] }
 export type CreateUserResponses = Omit<JsonResponses<'test', CreateUserOperation>, 201> & { 201: TestUser & { password: string; addressIds?: number[]; orderIds?: number[]; mfa?: EnrolledTestMfa } }
 
 type ListUsersOperation = `GET ${typeof TEST_USERS_PATH}`
@@ -109,18 +108,18 @@ export type ClearCartResponses = JsonResponses<'test', ClearCartOperation>
 
 type CreateProductOperation = `POST ${typeof TEST_PRODUCTS_PATH}`
 export type CreateProductBody = { name: string; price: number; stock?: number; category?: string; description?: string; options?: { name: string; values: string[] }[] }
-export type CreateProductResponses = Omit<JsonResponses<'test', CreateProductOperation>, 200> & { 201: PublicV1.Schemas["Product"] & { namespace: string | null } }
+export type CreateProductResponses = Omit<JsonResponses<'test', CreateProductOperation>, 200> & { 201: PublicV1.Schemas['Product'] & { namespace: string | null } }
 
 type DeleteProductOperation = `DELETE ${typeof TEST_PRODUCTS_ID_PATH}`
 export type DeleteProductResponses = JsonResponses<'test', DeleteProductOperation>
 
 type CreateOrderOperation = `POST ${typeof TEST_ORDERS_PATH}`
 export type CreateOrderBody = JsonRequest<'test', CreateOrderOperation>
-export type CreateOrderResponses = Omit<JsonResponses<'test', CreateOrderOperation>, 201> & { 201: PublicV1.Schemas["Order"] }
+export type CreateOrderResponses = Omit<JsonResponses<'test', CreateOrderOperation>, 201> & { 201: PublicV1.Schemas['Order'] }
 
 type ListOrdersOperation = `GET ${typeof TEST_ORDERS_PATH}`
 export type ListOrdersParams = { namespace?: string }
-export type ListOrdersResponses = Omit<JsonResponses<'test', ListOrdersOperation>, 200> & { 200: (PublicV1.Schemas["Order"] & { namespace: string | null })[] }
+export type ListOrdersResponses = Omit<JsonResponses<'test', ListOrdersOperation>, 200> & { 200: (PublicV1.Schemas['Order'] & { namespace: string | null })[] }
 
 type DeleteOrderOperation = `DELETE ${typeof TEST_ORDERS_ID_PATH}`
 export type DeleteOrderResponses = JsonResponses<'test', DeleteOrderOperation>

@@ -43,14 +43,14 @@ const ACCOUNT_EXPORT_ID_PATH = '/api/account/export/{id}'
 const ACCOUNT_EXPORT_ID_DOWNLOAD_PATH = '/api/account/export/{id}/download'
 const ACCOUNT_CLEAR_SITE_DATA_PATH = '/api/account/clear-site-data'
 
-type AccountProfile = PublicV1.Schemas["User"] & { displayName: string; timeZone?: string; marketingOptIn: boolean; twoStep: "totp" | "sms" | null }
+type AccountProfile = PublicV1.Schemas['User'] & { displayName: string; timeZone?: string; marketingOptIn: boolean; twoStep: 'totp' | 'sms' | null }
 type MfaSettings = {
     enabled: boolean
-    method: "totp" | "sms" | null
+    method: 'totp' | 'sms' | null
     phone: string | null
     recoveryCodesLeft: number
     enrolledAt: string | null
-    pending: "totp" | "sms" | null
+    pending: 'totp' | 'sms' | null
 }
 type SavedCard = {
     id: string
@@ -62,9 +62,8 @@ type SavedCard = {
     isDefault: boolean
     createdAt: string
 }
-type Notifications = { email: boolean; sms: boolean; newsletter: boolean; newsletterStatus: "none" | "pending" | "subscribed" }
-type AccountExport = { id: string; status: "running" | "succeeded"; progress: number; download: string | null; bytes: number | null }
-
+type Notifications = { email: boolean; sms: boolean; newsletter: boolean; newsletterStatus: 'none' | 'pending' | 'subscribed' }
+type AccountExport = { id: string; status: 'running' | 'succeeded'; progress: number; download: string | null; bytes: number | null }
 
 type GetProfileOperation = `GET ${typeof USERS_ME_PATH}`
 export type GetProfileResponses = JsonResponses<'v1', GetProfileOperation>
@@ -132,7 +131,7 @@ export type DisableMfaBody = JsonRequest<'v1', DisableMfaOperation>
 export type DisableMfaResponses = JsonResponses<'v1', DisableMfaOperation>
 
 type StartTotpOperation = `POST ${typeof USERS_ME_MFA_TOTP_PATH}`
-export type StartTotpResponses = Omit<JsonResponses<'v1', StartTotpOperation>, 200> & { 201: { method: "totp"; secret: string; otpauthUrl: string; qrCodeUrl: string } }
+export type StartTotpResponses = Omit<JsonResponses<'v1', StartTotpOperation>, 200> & { 201: { method: 'totp'; secret: string; otpauthUrl: string; qrCodeUrl: string } }
 
 type GetTotpQrOperation = `GET ${typeof USERS_ME_MFA_QR_SVG_PATH}`
 export type GetTotpQrResponses = Omit<JsonResponses<'v1', GetTotpQrOperation>, 200> & { 200: never }
@@ -143,7 +142,7 @@ export type ConfirmTotpResponses = Omit<JsonResponses<'v1', ConfirmTotpOperation
 
 type StartSmsMfaOperation = `POST ${typeof USERS_ME_MFA_SMS_PATH}`
 export type StartSmsMfaBody = JsonRequest<'v1', StartSmsMfaOperation>
-export type StartSmsMfaResponses = Omit<JsonResponses<'v1', StartSmsMfaOperation>, 200> & { 201: { method: "sms"; phone: string; sent: true } }
+export type StartSmsMfaResponses = Omit<JsonResponses<'v1', StartSmsMfaOperation>, 200> & { 201: { method: 'sms'; phone: string; sent: true } }
 
 type ConfirmSmsMfaOperation = `POST ${typeof USERS_ME_MFA_SMS_CONFIRM_PATH}`
 export type ConfirmSmsMfaBody = JsonRequest<'v1', ConfirmSmsMfaOperation>
@@ -182,7 +181,7 @@ type DeleteCardOperation = `DELETE ${typeof USERS_ME_CARDS_ID_PATH}`
 export type DeleteCardResponses = JsonResponses<'v1', DeleteCardOperation>
 
 type RequestDataExportOperation = `POST ${typeof USERS_ME_DATA_EXPORT_PATH}`
-export type RequestDataExportResponses = Omit<JsonResponses<'v1', RequestDataExportOperation>, 200 | 202> & { 200: { id: string; status: "succeeded"; download: string }; 202: { id: string; status: string; poll: string } }
+export type RequestDataExportResponses = Omit<JsonResponses<'v1', RequestDataExportOperation>, 200 | 202> & { 200: { id: string; status: 'succeeded'; download: string }; 202: { id: string; status: string; poll: string } }
 
 type GetDataExportOperation = `GET ${typeof USERS_ME_DATA_EXPORT_JOBID_PATH}`
 export type GetDataExportResponses = Omit<JsonResponses<'v1', GetDataExportOperation>, 200> & { 200: never }
@@ -209,7 +208,7 @@ export type UpdateAccountProfileResponses = Omit<JsonResponses<'v1', UpdateAccou
 
 type UploadAccountAvatarOperation = `POST ${typeof ME_AVATAR_PATH}`
 export type UploadAccountAvatarUpload = { avatar: UploadFile }
-export type UploadAccountAvatarResponses = Omit<JsonResponses<'v1', UploadAccountAvatarOperation>, 200> & { 201: { avatarUrl: string; size: number; type: "image/png" | "image/jpeg" } }
+export type UploadAccountAvatarResponses = Omit<JsonResponses<'v1', UploadAccountAvatarOperation>, 200> & { 201: { avatarUrl: string; size: number; type: 'image/png' | 'image/jpeg' } }
 
 type RevokeAllSessionsOperation = `DELETE ${typeof ME_SESSIONS_PATH}`
 export type RevokeAllSessionsResponses = Omit<JsonResponses<'v1', RevokeAllSessionsOperation>, 204> & { 200: { signedOut: number } }

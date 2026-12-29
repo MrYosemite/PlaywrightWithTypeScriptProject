@@ -1,8 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test'
 
-// Northwind ID is the partner sign-in provider on its own origin (`partnerOrigin` from GET /version).
-// Its pages are not in the ShopLab API contract, so the types below are written by hand.
-
 const AUTHORIZE_PATH = '/id/authorize'
 const APPROVE_PATH = '/id/approve'
 const SIGN_OUT_PATH = '/id/signout'

@@ -1,5 +1,5 @@
-import { Locator } from "@playwright/test";
-import { MainPage } from "./main.page";
+import { Locator } from '@playwright/test'
+import { MainPage } from './main.page'
 
 export class ProductsPage extends MainPage {
 

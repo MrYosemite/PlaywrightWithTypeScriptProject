@@ -104,10 +104,10 @@ test.describe('Unsuccessful login', () => {
         await expect(signInPage.loginError()).toHaveText(ACCOUNT_LOCKOUT.error)
         await expect(page).toHaveURL(LOGIN_PAGE_PATH)
     })
-    
+
     for (const { accountStatus, error } of BLOCKED_ACCOUNTS) {
         test(`shopper cannot sign in when the account is ${accountStatus}`, async ({ page, signInPage, createUser }) => {
-            
+
             const { email, password } = await createUser({ status: accountStatus })
             await signInPage.open()
             await signInPage.fillForm({ email, password })

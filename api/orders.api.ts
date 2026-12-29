@@ -54,7 +54,7 @@ type ListOrderEventsOperation = `GET ${typeof ORDERS_ID_EVENTS_PATH}`
 export type ListOrderEventsResponses = Omit<JsonResponses<'v1', ListOrderEventsOperation>, 200> & { 200: never }
 
 type GetInvoiceOperation = `GET ${typeof ORDERS_ID_INVOICE_PDF_PATH}`
-export type GetInvoiceParams = { disposition?: "inline" | "attachment" }
+export type GetInvoiceParams = { disposition?: 'inline' | 'attachment' }
 export type GetInvoiceResponses = JsonResponses<'v1', GetInvoiceOperation>
 
 type SetPickupCollectorOperation = `POST ${typeof ORDERS_ID_PICKUP_COLLECTOR_PATH}`
@@ -75,8 +75,8 @@ type DeleteReturnPhotoOperation = `DELETE ${typeof RETURNS_ID_PHOTOS_PHOTOID_PAT
 export type DeleteReturnPhotoResponses = JsonResponses<'v1', DeleteReturnPhotoOperation>
 
 type UpdateReturnOperation = `POST ${typeof RETURNS_ID_PATH}`
-export type UpdateReturnBody = { items: { lineId: string; quantity: number; reason: string }[]; refundMethod: "original" | "store-credit" | "gift-card"; comment?: string }
-export type UpdateReturnResponses = Omit<JsonResponses<'v1', UpdateReturnOperation>, 200> & { 201: { returnId: number; status: string; photos: number; refundMethod: UpdateReturnBody["refundMethod"]; order: PublicV1.Schemas["Order"] } }
+export type UpdateReturnBody = { items: { lineId: string; quantity: number; reason: string }[]; refundMethod: 'original' | 'store-credit' | 'gift-card'; comment?: string }
+export type UpdateReturnResponses = Omit<JsonResponses<'v1', UpdateReturnOperation>, 200> & { 201: { returnId: number; status: string; photos: number; refundMethod: UpdateReturnBody['refundMethod']; order: PublicV1.Schemas['Order'] } }
 
 type GetOrderDocumentsOperation = `GET ${typeof ORDERS_ID_DOCUMENTS_PATH}`
 export type GetOrderDocumentsParams = { file: string }

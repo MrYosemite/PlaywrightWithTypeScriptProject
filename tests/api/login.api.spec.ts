@@ -5,7 +5,6 @@ import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accou
 import { HTTP_STATUS } from '../../test-data/http-status'
 import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, LOGIN_ROLES, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, NOT_SIGNED_IN, REMEMBER_ME, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
 
-
 test.describe('Successful login', () => {
 
     for (const { reason, changeEmail } of VALID_LOGIN_EMAILS) {

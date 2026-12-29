@@ -1,5 +1,5 @@
 import { Locator } from '@playwright/test'
-import { AccountPage } from './account.page';
+import { AccountPage } from './account.page'
 
 export class AccountOrdersPage extends AccountPage {
 

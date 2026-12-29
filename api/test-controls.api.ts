@@ -89,7 +89,7 @@ export type DeleteUserFlagResponses = JsonResponses<'test', DeleteUserFlagOperat
 
 type SetFlagCookieOperation = `POST ${typeof TEST_FLAGS_COOKIE_PATH}`
 export type SetFlagCookieBody = { flags?: Record<string, boolean | string | number | null> }
-export type SetFlagCookieResponses = Omit<JsonResponses<'test', SetFlagCookieOperation>, 200> & { 200: { name: "sl_flags"; value: string; path: "/"; flags: Record<string, unknown>; header: string } }
+export type SetFlagCookieResponses = Omit<JsonResponses<'test', SetFlagCookieOperation>, 200> & { 200: { name: 'sl_flags'; value: string; path: '/'; flags: Record<string, unknown>; header: string } }
 
 type GetOpenApiOperation = `GET ${typeof TEST_OPENAPI_JSON_PATH}`
 export type GetOpenApiResponses = JsonResponses<'test', GetOpenApiOperation>

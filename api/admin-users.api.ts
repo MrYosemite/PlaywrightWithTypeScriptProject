@@ -40,10 +40,10 @@ type ListPermissionsOperation = `GET ${typeof ADMIN_PERMISSIONS_PATH}`
 export type ListPermissionsResponses = Omit<JsonResponses<'v1', ListPermissionsOperation>, 200> & { 200: { roles: Record<string, string[]>; permissions: Record<string, string>; scopes: Record<string, string>; endpoints: { method: string; path: string; permission: string; scope: string | null }[] } }
 
 type CreateAdminTokenOperation = `POST ${typeof ADMIN_TOKEN_PATH}`
-export type CreateAdminTokenResponses = Omit<JsonResponses<'v1', CreateAdminTokenOperation>, 200> & { 200: { token: string; tokenType: "Bearer"; expiresIn: number } }
+export type CreateAdminTokenResponses = Omit<JsonResponses<'v1', CreateAdminTokenOperation>, 200> & { 200: { token: string; tokenType: 'Bearer'; expiresIn: number } }
 
 type GetAdminProfileOperation = `GET ${typeof ADMIN_ME_PATH}`
-export type GetAdminProfileResponses = Omit<JsonResponses<'v1', GetAdminProfileOperation>, 200> & { 200: { id: number; name: string; email: string; role: string; via: "token" | "session" } }
+export type GetAdminProfileResponses = Omit<JsonResponses<'v1', GetAdminProfileOperation>, 200> & { 200: { id: number; name: string; email: string; role: string; via: 'token' | 'session' } }
 
 type UpdateRoleOperation = `PUT ${typeof ADMIN_ROLES_ROLE_PATH}`
 export type UpdateRoleBody = { permissions: string[] }

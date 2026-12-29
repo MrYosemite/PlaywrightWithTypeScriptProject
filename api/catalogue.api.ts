@@ -38,7 +38,7 @@ type GetProductOperation = `GET ${typeof PRODUCTS_IDORSLUG_PATH}`
 export type GetProductResponses = JsonResponses<'v1', GetProductOperation>
 
 type GetRecommendationsOperation = `GET ${typeof PRODUCTS_ID_RECOMMENDATIONS_PATH}`
-export type GetRecommendationsResponses = Omit<JsonResponses<'v1', GetRecommendationsOperation>, 200> & { 200: { items: PublicV1.Schemas["Product"][]; total: number; limit: number; offset: number } }
+export type GetRecommendationsResponses = Omit<JsonResponses<'v1', GetRecommendationsOperation>, 200> & { 200: { items: PublicV1.Schemas['Product'][]; total: number; limit: number; offset: number } }
 
 type GetReviewsOperation = `GET ${typeof PRODUCTS_ID_REVIEWS_PATH}`
 export type GetReviewsParams = QueryParams<'v1', GetReviewsOperation>
