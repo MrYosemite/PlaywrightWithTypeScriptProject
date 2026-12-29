@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import { Locator } from '@playwright/test'
 import { MainPage } from './main.page'
 import { LoginBody } from '../api/auth.api'
 

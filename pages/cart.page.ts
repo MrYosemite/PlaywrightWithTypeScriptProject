@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import { Locator } from '@playwright/test'
 import { CartItem } from '../components/cart.item'
 import { MainPage } from './main.page'
 

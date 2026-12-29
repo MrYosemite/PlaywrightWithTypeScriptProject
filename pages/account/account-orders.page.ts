@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import { Locator } from '@playwright/test'
 import { AccountPage } from './account.page';
 
 export class AccountOrdersPage extends AccountPage {
@@ -12,7 +12,7 @@ export class AccountOrdersPage extends AccountPage {
     }
 
     async selectStatus(status: string): Promise<void> {
-        await this.statusDropdown().selectOption({ value: status })
+        await this.statusDropdown().selectOption({ label: status })
     }
 
     fromDateFilterInput(): Locator {
@@ -35,7 +35,7 @@ export class AccountOrdersPage extends AccountPage {
         return this.page.locator('#reset-order-filters')
     }
 
-    exportOdrdersToCsvButton(): Locator {
+    exportOrdersToCsvButton(): Locator {
         return this.page.locator('#export-orders')
     }
 

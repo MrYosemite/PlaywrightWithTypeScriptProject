@@ -85,7 +85,7 @@ The API and UI jobs each save a Playwright HTML report, which can be downloaded 
 | `api/generated/` | Generated ShopLab API contracts |
 | `factories/` | Functions that build valid login and sign-up data, which each test can change |
 | `helpers/` | Small date functions |
-| `test-data/` | Seeded accounts, product references, and form selections |
+| `test-data/` | Sign-up and login rules, seeded accounts, product references, and form selections |
 | `.github/workflows/` | Continuous integration workflow |
 
 UI specs import `test` and `expect` from `fixtures/ui.fixture.ts`. Each page fixture wraps the same Playwright page for that test, so navigation through one page object is visible to the others. The `cartPageWithMouse` fixture seeds the cart through the page's request context before opening the cart. API specs use `fixtures/api.fixture.ts` to access clients through Playwright's request fixture.
