@@ -1,5 +1,7 @@
 # ShopLab Playwright tests
 
+[![Tests](https://github.com/MrYosemite/PlaywrightWithTypeScriptProject/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MrYosemite/PlaywrightWithTypeScriptProject/actions/workflows/tests.yml?query=branch%3Amain)
+
 A Playwright and TypeScript test project for the [ShopLab storefront and REST APIs](https://github.com/MrYosemite/ShopLab). The suite focuses on sign-up and login, tested at two levels:
 
 - **API tests** cover the rules in detail: valid and invalid names, emails and passwords, missing fields, account lockout, and disabled or unverified accounts.
@@ -39,6 +41,25 @@ The tests default to `http://localhost:3000`. Set `SHOPLAB_BASE_URL` in your env
 | Open the HTML report | `npx playwright show-report` |
 
 The API specs use Playwright's request fixture. The command above selects one project so the same HTTP checks only run once.
+
+## Design choices
+
+- **Rules in the API tests, messages in the UI tests.** API tests are fast, so the sign-up and login rules are checked in detail there. UI tests are slower, so they only check what the shopper sees.
+- **Tests that could block an account create their own user.** Wrong passwords lock a ShopLab account, so these tests never use a shared one. The `createUser` fixture creates the user and deletes it after the test.
+- **Expected values live in one place.** The sign-up and login rules, error messages, and limits are in `test-data/`, and the API and UI tests share them.
+- **Similar cases share one test.** Rules such as password length or a missing field are lists of cases, and each case runs as its own test with its own name.
+- **UI tests run in three browsers, API tests run once.** API tests don't use a browser, so repeating them for each one would add time and find nothing new.
+
+## Not covered yet
+
+- Login with a second step (MFA), a passkey, or an email link
+- Password reset and signing out
+- Failed sign-up through NorthWind, ShopLab's partner login
+- Limits on too many requests
+- Checkout, orders, and the admin pages
+- Mobile screen sizes
+
+The project already has page objects and API clients for some of these areas, ready for future tests.
 
 ## Continuous integration
 
