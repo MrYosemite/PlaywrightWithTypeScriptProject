@@ -14,7 +14,7 @@ test.describe('Login page', { tag: '@login' }, () => {
         await expect(signInPage.emailInput()).toBeVisible()
         await expect(signInPage.passwordInput()).toBeVisible()
         await expect(signInPage.passwordVisibilityToggle()).toBeVisible()
-        await expect(signInPage.keepMeSignedInCheckBox()).toBeVisible()
+        await expect(signInPage.keepMeSignedInCheckbox()).toBeVisible()
         await expect(signInPage.signInButton()).toBeVisible()
         await expect(signInPage.continueWithNorthwindButton()).toBeVisible()
         await expect(signInPage.emailMeSignInLinkButton()).toBeVisible()
@@ -25,7 +25,7 @@ test.describe('Login page', { tag: '@login' }, () => {
 
     test('keep me signed in is not ticked by default', async ({ signInPage }) => {
 
-        await expect(signInPage.keepMeSignedInCheckBox()).not.toBeChecked()
+        await expect(signInPage.keepMeSignedInCheckbox()).not.toBeChecked()
     })
 })
 

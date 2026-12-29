@@ -20,7 +20,7 @@ export class ProductPageItem {
         return this.row.getByTestId('product-rating')
     }
 
-    isInStock(): Locator {
+    stockBadge(): Locator {
         return this.row.getByTestId('stock-badge')
     }
 

@@ -30,16 +30,17 @@ The tests default to `http://localhost:3000`. Set `SHOPLAB_BASE_URL` in your env
 
 | Task | Command |
 | --- | --- |
-| Run all ShopLab tests | `npx playwright test` |
-| Run the UI suite | `npx playwright test tests/ui` |
-| Run the API suite once | `npx playwright test --project=api` |
+| Run all ShopLab tests | `npm test` |
+| Run the UI suite | `npm run test:ui` |
+| Run the API suite | `npm run test:api` |
+| Run the smoke tests | `npm run test:smoke` |
 | Run a single spec | `npx playwright test tests/ui/login.ui.spec.ts --project=chromium` |
-| Run the tests with one tag | `npx playwright test --grep @smoke` |
-| Check TypeScript | `npx tsc --noEmit` |
+| Run the tests with one tag | `npx playwright test --grep @login` |
+| Check TypeScript | `npm run type-check` |
 | List discovered tests | `npx playwright test --list` |
-| Open the HTML report | `npx playwright show-report` |
+| Open the HTML report | `npm run report` |
 
-The API specs use Playwright's request fixture. The command above selects one project so the same HTTP checks only run once.
+The API specs use Playwright's request fixture and have their own project, so each HTTP check runs once, without a browser.
 
 ### Tags
 
@@ -63,7 +64,7 @@ Tags work together with projects. For example, `npx playwright test --grep @logi
 
 - Login with a second step (MFA), a passkey, or an email link
 - Password reset and signing out
-- Failed sign-up through NorthWind, ShopLab's partner login
+- Failed sign-up through Northwind, ShopLab's partner login
 - Limits on too many requests
 - Products, the cart, checkout, orders, and the admin pages
 - Mobile screen sizes
@@ -100,3 +101,7 @@ The API and UI jobs each save a Playwright HTML report, which can be downloaded 
 | `.github/workflows/` | Continuous integration workflow |
 
 UI specs import `test` and `expect` from `fixtures/ui.fixture.ts`. Each page fixture wraps the same Playwright page for that test, so navigation through one page object is visible to the others. The `cartPageWithMouse` fixture seeds the cart through the page's request context before opening the cart. API specs use `fixtures/api.fixture.ts` to access clients through Playwright's request fixture.
+
+## Licence
+
+This project is available under the [MIT licence](LICENSE).

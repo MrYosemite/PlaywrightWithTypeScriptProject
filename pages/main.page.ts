@@ -2,9 +2,7 @@ import { Page, Locator } from '@playwright/test'
 
 export class MainPage {
 
-    constructor(protected readonly page: Page) {
-        this.page = page
-    }
+    constructor(protected readonly page: Page) { }
 
     cartCount(): Locator {
         return this.page.locator('#cart-count')
@@ -47,7 +45,7 @@ export class MainPage {
     }
 
     shopPanelCategory(category: string): Locator {
-        return this.page.getByTestId('mega-panel-shop')
+        return this.shopPanel()
             .locator('li.mega-panel__entry')
             .filter({
                 has: this.page.getByRole('link', { name: category, exact: true }),

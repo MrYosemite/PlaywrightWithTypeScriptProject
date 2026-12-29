@@ -69,9 +69,9 @@ type ResendOtpOperation = `POST ${typeof RESEND_OTP_PATH}`
 export type ResendOtpBody = JsonRequest<'v1', ResendOtpOperation>
 export type ResendOtpResponses = JsonResponses<'v1', ResendOtpOperation>
 
-type ContinueWithNorthWindOperation = `POST ${typeof PARTNER_PATH}`
-export type ContinueWithNorthWindBody = JsonRequest<'v1', ContinueWithNorthWindOperation>
-export type ContinueWithNorthWindResponses = JsonResponses<'v1', ContinueWithNorthWindOperation>
+type ContinueWithNorthwindOperation = `POST ${typeof PARTNER_PATH}`
+export type ContinueWithNorthwindBody = JsonRequest<'v1', ContinueWithNorthwindOperation>
+export type ContinueWithNorthwindResponses = JsonResponses<'v1', ContinueWithNorthwindOperation>
 
 type GetMyPasskeysOperation = `GET ${typeof PASSKEYS_PATH}`
 export type GetMyPasskeysResponses = JsonResponses<'v1', GetMyPasskeysOperation>
@@ -158,7 +158,7 @@ export class AuthApi {
         return this.request.post(RESEND_OTP_PATH, { data: { challengeId } satisfies ResendOtpBody })
     }
 
-    continueWithNorthWindId(body: ContinueWithNorthWindBody): Promise<APIResponse> {
+    continueWithNorthwindId(body: ContinueWithNorthwindBody): Promise<APIResponse> {
         return this.request.post(PARTNER_PATH, { data: body })
     }
 

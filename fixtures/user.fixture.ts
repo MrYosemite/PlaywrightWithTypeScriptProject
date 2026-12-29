@@ -1,6 +1,7 @@
 import { test as base, expect } from '@playwright/test'
 import { type CreateUserBody, type CreateUserResponses, TestFixturesApi } from '../api/test-fixtures.api'
 import { validSignUpBody } from '../factories/sign-up.factory'
+import { HTTP_STATUS } from '../test-data/http-status'
 
 export const test = base.extend<{
     createdUserIds: number[]
@@ -12,7 +13,7 @@ export const test = base.extend<{
         const testFixturesApi = new TestFixturesApi(request)
         for (const id of ids) {
             const response = await testFixturesApi.deleteUser(id)
-            expect([204, 404]).toContain(response.status())
+            expect([HTTP_STATUS.noContent, HTTP_STATUS.notFound]).toContain(response.status())
         }
     },
     createUser: async ({ request, createdUserIds }, use) => {
@@ -20,7 +21,7 @@ export const test = base.extend<{
         await use(async (overrides = {}) => {
             const { email, password, firstName, lastName } = validSignUpBody()
             const response = await testFixturesApi.createUser({ email, password, firstName, lastName, ...overrides })
-            expect(response.status(), await response.text()).toBe(201)
+            expect(response.status(), await response.text()).toBe(HTTP_STATUS.created)
             const user: CreateUserResponses[201] = await response.json()
             createdUserIds.push(user.id)
             return user

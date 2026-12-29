@@ -76,7 +76,7 @@ export class ProductsPage extends MainPage {
         return this.page.locator('#filter-max-price')
     }
 
-    filterInStockCheckBox(): Locator {
+    filterInStockCheckbox(): Locator {
         return this.page.locator('#filter-in-stock')
     }
 

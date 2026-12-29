@@ -8,7 +8,7 @@ import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, INVALID_CREDENTIALS, INVALID_CREDENT
 test.describe('Successful login', { tag: '@login' }, () => {
 
     for (const { reason, changeEmail } of VALID_LOGIN_EMAILS) {
-        test(`user should be able to log in with an email that ${reason}`, async ({ authApi }) => {
+        test(`user can log in with an email that ${reason}`, async ({ authApi }) => {
             const requestBody = validLoginBody({ email: changeEmail(CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS.email) })
             const response = await authApi.login(requestBody)
             expect(response.status(), await response.text()).toBe(HTTP_STATUS.ok)

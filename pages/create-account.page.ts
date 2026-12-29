@@ -1,6 +1,6 @@
 import { Locator } from '@playwright/test'
 import { MainPage } from './main.page'
-import { SignUpBody } from '../api/auth.api'
+import type { SignUpBody } from '../api/auth.api'
 
 export class CreateAccountPage extends MainPage {
 

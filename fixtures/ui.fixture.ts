@@ -17,7 +17,7 @@ import { ProductsPage } from '../pages/products.page'
 import { SignInPage } from '../pages/sign-in.page'
 import { CartApi, type AddItemResponses } from '../api/cart.api'
 import { WIRELESS_MOUSE } from '../test-data/products'
-import { ListUsersResponses, TestFixturesApi } from '../api/test-fixtures.api'
+import { type ListUsersResponses, TestFixturesApi } from '../api/test-fixtures.api'
 import { HTTP_STATUS } from '../test-data/http-status'
 
 export const test = base.extend<{
@@ -90,7 +90,7 @@ export const test = base.extend<{
     cartPageWithMouse: async ({ page, cartPage }, use) => {
         const cartApi = new CartApi(page.request)
         const response = await cartApi.addItem({ productId: WIRELESS_MOUSE.id, quantity: 1 })
-        expect(response.status()).toBe(201)
+        expect(response.status()).toBe(HTTP_STATUS.created)
         const responseBody: AddItemResponses[201] = await response.json()
         expect(responseBody.count).toBe(1)
         expect(responseBody.items).toMatchObject([
@@ -109,7 +109,7 @@ export const test = base.extend<{
         const users: ListUsersResponses[200] = await listResponse.json()
         for (const user of users.filter(({ email }) => emails.includes(email))) {
             const response = await testFixturesApi.deleteUser(user.id)
-            expect([204, 404]).toContain(response.status())
+            expect([HTTP_STATUS.noContent, HTTP_STATUS.notFound]).toContain(response.status())
         }
     },
 })
