@@ -3,7 +3,7 @@ import { test, expect } from '../../fixtures/ui.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { DUPLICATE_EMAIL, MISMATCHED_CONFIRM_PASSWORD, SIGN_UP_PAGE_PATH, SIGNED_UP_PATH, TERMS_NOT_ACCEPTED } from '../../test-data/sign-up-rules'
 
-test.describe('Sign up page', () => {
+test.describe('Sign up page', { tag: '@sign-up' }, () => {
 
     test.beforeEach(async ({ createAccountPage }) => {
         await createAccountPage.open()
@@ -31,7 +31,7 @@ test.describe('Sign up page', () => {
     })
 })
 
-test.describe('Successful sign up', () => {
+test.describe('Successful sign up', { tag: '@sign-up' }, () => {
 
     test('new shopper can sign up with valid details', { tag: '@smoke' }, async ({ page, createAccountPage, mainPage, createdUserEmails }) => {
 
@@ -47,7 +47,7 @@ test.describe('Successful sign up', () => {
     })
 })
 
-test.describe('Unsuccessful sign up', () => {
+test.describe('Unsuccessful sign up', { tag: '@sign-up' }, () => {
 
     test('new shopper cannot sign up with different confirmation password', async ({ page, createAccountPage, createdUserEmails }) => {
 

@@ -3,7 +3,7 @@ import { test, expect } from '../../fixtures/ui.fixture'
 import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accounts'
 import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, CART_PATH, DEFAULT_LOGGED_IN_PATH, EMPTY_EMAIL_ERROR, EMPTY_PASSWORD_ERROR, INVALID_CREDENTIALS_ERROR, LOGIN_PAGE_PATH, WRONG_PASSWORD } from '../../test-data/login-rules'
 
-test.describe('Login page', () => {
+test.describe('Login page', { tag: '@login' }, () => {
 
     test.beforeEach(async ({ signInPage }) => {
         await signInPage.open()
@@ -29,7 +29,7 @@ test.describe('Login page', () => {
     })
 })
 
-test.describe('Successful login', () => {
+test.describe('Successful login', { tag: '@login' }, () => {
 
     test('shopper can sign in with a valid email and password', { tag: '@smoke' }, async ({ page, signInPage }) => {
 
@@ -57,7 +57,7 @@ test.describe('Successful login', () => {
     })
 })
 
-test.describe('Unsuccessful login', () => {
+test.describe('Unsuccessful login', { tag: '@login' }, () => {
 
     test('shopper cannot sign in with a valid email and invalid password', async ({ page, signInPage, createUser }) => {
 

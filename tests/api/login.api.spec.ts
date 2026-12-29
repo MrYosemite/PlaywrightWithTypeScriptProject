@@ -5,7 +5,7 @@ import { CUSTOMER_WITH_TWO_ADDRESSES_AND_NO_ORDERS } from '../../test-data/accou
 import { HTTP_STATUS } from '../../test-data/http-status'
 import { ACCOUNT_LOCKOUT, BLOCKED_ACCOUNTS, INVALID_CREDENTIALS, INVALID_CREDENTIALS_ERROR, LOGIN_ROLES, MISSING_CREDENTIALS, MISSING_CREDENTIALS_CODE, NOT_SIGNED_IN, REMEMBER_ME, VALID_LOGIN_EMAILS, WRONG_PASSWORD } from '../../test-data/login-rules'
 
-test.describe('Successful login', () => {
+test.describe('Successful login', { tag: '@login' }, () => {
 
     for (const { reason, changeEmail } of VALID_LOGIN_EMAILS) {
         test(`user should be able to log in with an email that ${reason}`, async ({ authApi }) => {
@@ -43,7 +43,7 @@ test.describe('Successful login', () => {
     }
 
     for (const role of LOGIN_ROLES) {
-        test(`user with the ${role} role can log in`, async ({ authApi, createUser }) => {
+        test(`user with the ${role} role can log in`, { tag: '@smoke' }, async ({ authApi, createUser }) => {
 
             const user = await createUser({ role })
             const loginResponse = await authApi.login({ email: user.email, password: user.password })
@@ -59,7 +59,7 @@ test.describe('Successful login', () => {
     }
 })
 
-test.describe('Unsuccessful login', () => {
+test.describe('Unsuccessful login', { tag: '@login' }, () => {
 
     for (const { reason, changeCredentials } of INVALID_CREDENTIALS) {
         test(`user cannot log in when ${reason}`, async ({ authApi, createUser }) => {

@@ -34,11 +34,22 @@ The tests default to `http://localhost:3000`. Set `SHOPLAB_BASE_URL` in your env
 | Run the UI suite | `npx playwright test tests/ui` |
 | Run the API suite once | `npx playwright test --project=api` |
 | Run a single spec | `npx playwright test tests/ui/login.ui.spec.ts --project=chromium` |
+| Run the tests with one tag | `npx playwright test --grep @smoke` |
 | Check TypeScript | `npx tsc --noEmit` |
 | List discovered tests | `npx playwright test --list` |
 | Open the HTML report | `npx playwright show-report` |
 
 The API specs use Playwright's request fixture. The command above selects one project so the same HTTP checks only run once.
+
+### Tags
+
+| Tag | Tests |
+| --- | --- |
+| `@smoke` | The few most important tests, for a quick check that sign-up and login work |
+| `@sign-up` | All sign-up tests, API and UI |
+| `@login` | All login tests, API and UI |
+
+Tags work together with projects. For example, `npx playwright test --grep @login --project=api` runs only the login API tests.
 
 ## Design choices
 

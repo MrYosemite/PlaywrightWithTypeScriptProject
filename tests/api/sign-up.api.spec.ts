@@ -20,7 +20,7 @@ import {
     VALID_PASSWORDS,
 } from '../../test-data/sign-up-rules'
 
-test.describe('Successful sign up', () => {
+test.describe('Successful sign up', { tag: '@sign-up' }, () => {
 
     test('new shopper can sign up with valid details', { tag: '@smoke' }, async ({ authApi, createdUserIds }) => {
 
@@ -126,7 +126,7 @@ test.describe('Successful sign up', () => {
     }
 })
 
-test.describe('Unsuccessful sign up', () => {
+test.describe('Unsuccessful sign up', { tag: '@sign-up' }, () => {
     test('shopper cannot sign up with an email that is already registered', async ({ authApi, createdUserIds }) => {
 
         const requestBody = validSignUpBody()
