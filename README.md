@@ -7,8 +7,6 @@ A Playwright and TypeScript test project for the [ShopLab storefront and REST AP
 - **API tests** cover the rules in detail: valid and invalid names, emails and passwords, missing fields, account lockout, and disabled or unverified accounts.
 - **UI tests** cover what the shopper sees: the forms, successful sign-up and login, and the main error messages. They run in Chromium, Firefox, and WebKit.
 
-There are also UI tests for the cart, a storefront smoke check, and a few API checks for the cart and products.
-
 ## Local setup
 
 Use Node.js 24 and npm. Clone ShopLab alongside this repository and start it in a separate terminal.
@@ -35,7 +33,7 @@ The tests default to `http://localhost:3000`. Set `SHOPLAB_BASE_URL` in your env
 | Run all ShopLab tests | `npx playwright test` |
 | Run the UI suite | `npx playwright test tests/ui` |
 | Run the API suite once | `npx playwright test --project=api` |
-| Run a single spec | `npx playwright test tests/ui/cart.spec.ts --project=chromium` |
+| Run a single spec | `npx playwright test tests/ui/login.ui.spec.ts --project=chromium` |
 | Check TypeScript | `npx tsc --noEmit` |
 | List discovered tests | `npx playwright test --list` |
 | Open the HTML report | `npx playwright show-report` |
@@ -56,7 +54,7 @@ The API specs use Playwright's request fixture. The command above selects one pr
 - Password reset and signing out
 - Failed sign-up through NorthWind, ShopLab's partner login
 - Limits on too many requests
-- Checkout, orders, and the admin pages
+- Products, the cart, checkout, orders, and the admin pages
 - Mobile screen sizes
 
 The project already has page objects and API clients for some of these areas, ready for future tests.
