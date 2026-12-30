@@ -7,6 +7,10 @@ A Playwright and TypeScript test project for the [ShopLab storefront and REST AP
 - **API tests** cover the rules in detail: valid and invalid names, emails and passwords, missing fields, account lockout, and disabled or unverified accounts.
 - **UI tests** cover what the shopper sees: the forms, successful sign-up and login, and the main error messages. They run in Chromium, Firefox, and WebKit.
 
+## Project status
+
+**In active development.** The sign-up and login tests are in place, and the framework is being expanded to cover more of the shop. The cart tests are next. See [Not covered yet](#not-covered-yet) for the other areas still to be tested.
+
 ## Local setup
 
 Use Node.js 24 and npm. Clone ShopLab alongside this repository and start it in a separate terminal.
