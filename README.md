@@ -97,6 +97,7 @@ curl -X DELETE http://localhost:3000/test/bugs
 - Limits on too many requests
 - Products, the cart, checkout, orders, and the admin pages
 - Mobile screen sizes
+- Accessibility testing
 
 The project already has page objects and API clients for some of these areas, ready for future tests.
 
