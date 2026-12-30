@@ -60,6 +60,31 @@ Tags work together with projects. For example, `npx playwright test --grep @logi
 - **Similar cases share one test.** Rules such as password length or a missing field are lists of cases, and each case runs as its own test with its own name.
 - **UI tests run in three browsers, API tests run once.** API tests don't use a browser, so repeating them for each one would add time and find nothing new.
 
+## Bugs the suite catches
+
+ShopLab has documented bugs that can be switched on one at a time, to check that a test suite notices them. This suite passes with all of them off, and fails when any of these five sign-up and login bugs is on:
+
+| Bug | What breaks in ShopLab | Caught by |
+| --- | --- | --- |
+| `B08` | Wrong passwords never lock the account | API and UI login tests |
+| `B09` | Invalid emails are accepted at sign-up | API sign-up tests |
+| `B10` | Weak passwords are accepted at sign-up | API sign-up tests |
+| `B21` | The email field on the login page loses its label | UI login tests |
+| `B22` | Signing up with a registered email returns status 500 instead of 409 | API sign-up tests |
+
+To try one, start ShopLab, switch the bug on, and run the tests:
+
+```sh
+curl -X PUT http://localhost:3000/test/bugs/B21 -H "content-type: application/json" -d '{"enabled":true}'
+npm test
+```
+
+Switch all bugs off again when you finish:
+
+```sh
+curl -X DELETE http://localhost:3000/test/bugs
+```
+
 ## Not covered yet
 
 - Login with a second step (MFA), a passkey, or an email link
