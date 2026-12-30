@@ -9,7 +9,7 @@ export class SignInPage extends MainPage {
     }
 
     emailInput(): Locator {
-        return this.page.locator('#email')
+        return this.page.getByLabel('Email', { exact: true })
     }
 
     passwordInput(): Locator {
